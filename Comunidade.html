@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="img/icon.ico" type="image/x-icon">
 <title>Comunidade | QualProcessador e RT Hardware</title>
-<meta name="description" content="Acompanhe o QualProcessador no Telegram e o RT Hardware no YouTube. Converse sobre hardware, acompanhe atualizações e envie sugestões para o projeto.">
+<meta name="description" content="Acompanhe o QualProcessador no Telegram, Facebook e outras redes, além do canal RT Hardware no YouTube. Converse sobre hardware, acompanhe atualizações e envie sugestões para o projeto.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://qualprocessador.vercel.app/comunidade">
 <meta property="og:title" content="Comunidade | QualProcessador e RT Hardware">
@@ -317,6 +317,8 @@ h1,h2,h3,h4{letter-spacing:-.025em}
 .channel-icon svg{width:23px;height:23px}
 .channel-card.telegram .channel-icon{color:#0284c7;background:#f0f9ff}
 .channel-card.youtube .channel-icon{color:#dc2626;background:#fff7f7}
+.channel-card.facebook .channel-icon{color:#1877f2;background:#eff6ff}
+.channel-card.custom-channel .channel-icon{color:#64748b;background:#f8fafc}
 .channel-card p{flex:1}
 .channel-card .btn{margin-top:22px;align-self:flex-start}
 .plan-list{
@@ -393,7 +395,7 @@ h1,h2,h3,h4{letter-spacing:-.025em}
     <div class="wrap">
       <span class="kicker">QualProcessador</span>
       <h1>Comunidade</h1>
-      <p>O projeto também está no Telegram e no YouTube. Use os canais para acompanhar atualizações, conversar sobre hardware e enviar sugestões.</p>
+      <p>O projeto também está nas redes sociais. Use os canais para acompanhar atualizações, conversar sobre hardware e enviar sugestões.</p>
     </div>
   </header>
 
@@ -424,6 +426,28 @@ h1,h2,h3,h4{letter-spacing:-.025em}
           </div>
           <p>Vídeos sobre processadores, comparativos, testes, jogos e outros assuntos de hardware ligados ao QualProcessador.</p>
           <a class="btn btn-secondary" href="https://www.youtube.com/@RThardware" target="_blank" rel="noopener">Abrir canal</a>
+        </article>
+
+        <article class="card channel-card facebook">
+          <div class="channel-top">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.98h-1.513c-1.49 0-1.956.93-1.956 1.887v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073z"/></svg>
+            </div>
+            <div><span class="section-label">Facebook</span><h3>QualProcessador</h3></div>
+          </div>
+          <p>Adicione aqui o endereço da página oficial do QualProcessador no Facebook.</p>
+          <a class="btn btn-secondary" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a>
+        </article>
+
+        <article class="card channel-card custom-channel">
+          <div class="channel-top">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <div><span class="section-label">Espaço livre</span><h3>Outra rede social</h3></div>
+          </div>
+          <p>Espaço reservado. Você pode trocar o nome, a descrição, o ícone e o endereço pelo canal que quiser.</p>
+          <a class="btn btn-muted" href="#" aria-disabled="true" onclick="return false;">Link a definir</a>
         </article>
       </div>
     </div>
