@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="mobile-port.css">
+    <link rel="stylesheet" href="/mobile-port.css">
     <link rel="icon" href="img/icon.ico" type="image/x-icon">
     <base href="/">
     <title>Carregando Artigo... - QualProcessador</title>
@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/qp-conta.js"></script>
 
     <style>
         * { box-sizing: border-box; }
@@ -141,7 +141,7 @@
                 <span style="font-size: 0.95rem; color: #334155;">Conectado como: <strong id="usuario-logado-nome">...</strong></span>
                 <button type="button" onclick="deslogarSupabase()" style="background: none; border: none; color: #ef4444; font-weight: 700; cursor: pointer; font-family: inherit;">Sair da conta</button>
             </div>
-            <textarea id="texto-novo-comentario" class="form-input" rows="4" placeholder="Deixe sua opinião sobre o artigo..."></textarea>
+            <textarea id="texto-novo-comentario" maxlength="3000" class="form-input" rows="4" placeholder="Deixe sua opinião sobre o artigo..."></textarea>
             <div style="text-align: right;">
                 <button class="btn-primary" onclick="enviarComentario()">Publicar Comentário</button>
             </div>
@@ -170,11 +170,11 @@
             <form id="form-login-modal" class="auth-form" onsubmit="executarLoginModal(event)">
                 <div class="form-group">
                     <label>E-mail ou Nome de Usuário</label>
-                    <input type="text" id="modal-login-id" class="auth-input" placeholder="seu@email.com ou usuario" required>
+                    <input type="text" id="modal-login-id" autocomplete="username" class="auth-input" placeholder="seu@email.com ou usuario" required>
                 </div>
                 <div class="form-group">
                     <label>Senha</label>
-                    <input type="password" id="modal-login-senha" class="auth-input" placeholder="••••••••" required>
+                    <input type="password" id="modal-login-senha" autocomplete="current-password" class="auth-input" placeholder="••••••••" required>
                 </div>
                 <div id="modal-login-erro" class="auth-error"></div>
                 <button type="submit" class="btn-auth-submit">Entrar na Plataforma</button>
@@ -191,7 +191,7 @@
                 </div>
                 <div class="form-group">
                     <label>Senha Segura</label>
-                    <input type="password" id="modal-cad-senha" class="auth-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                    <input type="password" id="modal-cad-senha" autocomplete="new-password" class="auth-input" placeholder="Mínimo de 8 caracteres" minlength="8" required>
                 </div>
                 <div id="modal-cad-erro" class="auth-error"></div>
                 <button type="submit" class="btn-auth-submit" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">Finalizar Cadastro</button>
@@ -202,26 +202,11 @@
     <footer>&copy; 2026 QualProcessador - Editoriais de Alta Performance.</footer>
 
     <script>
-        // ---------------------------------------------------------
-        // FUNÇÃO DE SEGURANÇA: Escapar HTML (Prevenção XSS)
-        // ---------------------------------------------------------
-        function escapeHTML(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
+        // Tudo que vem de usuários passa por escapeHTML (textos) ou imagemSegura (endereços).
+        const escapeHTML = QPConta.esc;
+        const imagemSegura = QPConta.imagem;
 
-        // ---------------------------------------------------------
-        // CONFIGURAÇÃO SUPABASE
-        // ---------------------------------------------------------
-        const SUPABASE_URL = "https://sterozqxsblanvjyzjmi.supabase.co"; 
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN0ZXJvenF4c2JsYW52anl6am1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3OTc3OTAsImV4cCI6MjA5OTM3Mzc5MH0.IBx9tIoVF-RepV_IKjgRFwuQVE0CbEMRo9fLUN066WM";
-        const dbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+        let dbClient = null; // baixado só depois que o artigo aparece
         let usuarioLogado = null;
         let idArtigoAtualGlobal = null;
 
@@ -265,22 +250,9 @@
             const erroDiv = document.getElementById('modal-login-erro');
             erroDiv.style.display = 'none';
 
-            let emailFinal = loginId;
-
-            // Busca e-mail por username se aplicável (Igual ao detalhes.html)
-            if (!loginId.includes('@')) {
-                const { data: usuario } = await dbClient.from('usuarios').select('email').eq('username', loginId).maybeSingle();
-                if (!usuario) {
-                    erroDiv.innerText = "Nome de usuário não encontrado.";
-                    erroDiv.style.display = 'block';
-                    return;
-                }
-                emailFinal = usuario.email;
-            }
-
-            const { error } = await dbClient.auth.signInWithPassword({ email: emailFinal, password: senha });
-            if (error) {
-                erroDiv.innerText = "Credenciais incorretas.";
+            const erro = await QPConta.entrar(loginId, senha).catch(e => e.message);
+            if (erro) {
+                erroDiv.innerText = erro;
                 erroDiv.style.display = 'block';
             } else {
                 fecharModalAuth();
@@ -295,24 +267,14 @@
             const erroDiv = document.getElementById('modal-cad-erro');
             erroDiv.style.display = 'none';
 
-            const { data: existente } = await dbClient.from('usuarios').select('id').eq('username', username).maybeSingle();
-            if (existente) {
-                erroDiv.innerText = "Este nome de usuário já está em uso.";
+            const { erro, confirmarEmail } = await QPConta.cadastrar(username, email, senha).catch(e => ({ erro: e.message }));
+            if (erro) {
+                erroDiv.innerText = erro;
                 erroDiv.style.display = 'block';
                 return;
             }
-
-            const { data, error } = await dbClient.auth.signUp({ email, password: senha, options: { data: { username, role: 'user' } } });
-            if (error) {
-                erroDiv.innerText = error.message;
-                erroDiv.style.display = 'block';
-                return;
-            }
-
-            if (data?.user) {
-                await dbClient.from('usuarios').insert([{ email: email, username: username, role: 'user', bio: '', avatar: '', privado: false }]);
-                fecharModalAuth();
-            }
+            fecharModalAuth();
+            if (confirmarEmail) alert('Conta criada. Confirme o seu e-mail pelo link que enviamos e depois entre.');
         }
 
         window.deslogarSupabase = async function() {
@@ -323,24 +285,8 @@
         // SINCRONIZAÇÃO DA SESSÃO DO USUÁRIO E NAVBAR
         // ---------------------------------------------------------
         async function carregarDadosUsuario(userAuthInfo) {
-            if (!userAuthInfo) {
-                usuarioLogado = null;
-                return;
-            }
-            try {
-                // AQUI FOI CORRIGIDO O PROBLEMA DO NOME: Buscando pelo 'email' do usuário autenticado assim como no detalhes.html
-                let { data: perfil } = await dbClient.from('usuarios').select('*').eq('email', userAuthInfo.email).maybeSingle();
-                
-                usuarioLogado = perfil || {
-                    email: userAuthInfo.email,
-                    username: userAuthInfo.user_metadata?.username || userAuthInfo.email.split('@')[0],
-                    role: userAuthInfo.user_metadata?.role || 'user',
-                    avatar: userAuthInfo.user_metadata?.avatar || 'https://github.com/Banunin/QualProcessador/blob/main/img/icon.ico?raw=true'
-                };
-                atualizarInterfaceUsuario();
-            } catch (err) {
-                console.error("Falha ao carregar usuário:", err);
-            }
+            try { usuarioLogado = await QPConta.perfilDaSessao(userAuthInfo); }
+            catch (_) { usuarioLogado = null; }
         }
 
         function atualizarInterfaceUsuario() {
@@ -351,11 +297,11 @@
 
             if (usuarioLogado) {
                 const userSeguro = escapeHTML(usuarioLogado.username);
-                const avatarSeguro = escapeHTML(usuarioLogado.avatar) || 'https://github.com/Banunin/QualProcessador/blob/main/img/icon.ico?raw=true';
+                const avatarSeguro = escapeHTML(imagemSegura(usuarioLogado.avatar)) || '/img/icon.ico';
                 
                 // Link redirecionando certinho para o fórum
                 navContainer.innerHTML = `
-                    <a href="forum.html?action=perfil&user=${encodeURIComponent(userSeguro)}" class="user-profile-link">
+                    <a href="forum.html?action=perfil&user=${encodeURIComponent(usuarioLogado.username)}" class="user-profile-link">
                         <img src="${avatarSeguro}" class="user-avatar-nav" alt="Avatar">
                         <span>${userSeguro}</span>
                     </a>
@@ -363,7 +309,7 @@
 
                 authPrompt.style.display = 'none';
                 commentForm.style.display = 'block';
-                if(nomeLogado) nomeLogado.innerText = userSeguro;
+                if(nomeLogado) nomeLogado.innerText = usuarioLogado.username;
             } else {
                 navContainer.innerHTML = `<button class="btn-nav-auth" onclick="abrirModalAuth('login')">Entrar / Criar conta</button>`;
                 authPrompt.style.display = 'block';
@@ -391,7 +337,7 @@
                     let artigoSelecionado = null;
                     let chaveEncontrada = null;
 
-                    if (idArtigoUrl && todosArtigos[idArtigoUrl]) {
+                    if (idArtigoUrl && Object.hasOwn(todosArtigos, idArtigoUrl)) {
                         artigoSelecionado = todosArtigos[idArtigoUrl];
                         chaveEncontrada = idArtigoUrl;
                     } else if (idArtigoUrl) {
@@ -406,10 +352,10 @@
 
                     if (artigoSelecionado && chaveEncontrada) {
                         idArtigoAtualGlobal = chaveEncontrada;
-                        document.title = `${escapeHTML(artigoSelecionado.titulo)} - QualProcessador`;
+                        document.title = `${artigoSelecionado.titulo} - QualProcessador`;
                         renderizarArtigo(artigoSelecionado);
-                        window.carregarComentarios();
-                        
+                        if (dbClient) window.carregarComentarios();
+
                         try {
                             if (artigoSelecionado.urlLimpa && !window.location.pathname.includes(artigoSelecionado.urlLimpa)) {
                                 window.history.replaceState(null, '', artigoSelecionado.urlLimpa);
@@ -501,7 +447,7 @@
             const container = document.getElementById('comentarios-render');
             
             const logado = usuarioLogado;
-            const ehDono = logado && logado.username.toLowerCase() === c.autor.toLowerCase();
+            const ehDono = logado && logado.username.toLowerCase() === String(c.autor || '').toLowerCase();
             const ehAdmin = logado && logado.role === 'admin';
             const temPermissao = ehDono || ehAdmin;
 
@@ -511,14 +457,14 @@
             // Sanitização Anti-XSS rigorosa
             const autorSeguro = escapeHTML(c.autor);
             const conteudoSeguro = escapeHTML(c.conteudo);
-            const avatarSeguro = escapeHTML(c.autor_avatar);
+            const avatarSeguro = escapeHTML(imagemSegura(c.autor_avatar));
             const dataSegura = escapeHTML(c.data || new Date().toLocaleDateString('pt-BR'));
             
             // CORREÇÃO: URL do perfil padronizada
-            const perfilLink = `forum.html?action=perfil&user=${encodeURIComponent(autorSeguro)}`;
+            const perfilLink = `forum.html?action=perfil&user=${encodeURIComponent(c.autor || '')}`;
 
             const avatarHTML = avatarSeguro 
-                ? `<img src="${avatarSeguro}" class="user-avatar" alt="${autorSeguro}">` 
+                ? `<img src="${avatarSeguro}" class="user-avatar" loading="lazy" referrerpolicy="no-referrer" alt="${autorSeguro}">` 
                 : `<div class="user-avatar" style="background:#64748b; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">${autorSeguro.charAt(0).toUpperCase()}</div>`;
 
             const div = document.createElement('div');
@@ -561,17 +507,16 @@
             };
 
             const { error } = await dbClient.from('comentarios_produto').insert([novoComentario]);
-            if (!error) {
-                if(textarea) textarea.value = '';
-                window.carregarComentarios();
-            }
+            if (error) return alert('Não foi possível publicar: ' + error.message);
+            if(textarea) textarea.value = '';
+            window.carregarComentarios();
         }
 
         window.abrirFormResposta = function(idAlvo, idPrincipal) {
             const box = document.getElementById(`reply-box-${idAlvo}`);
             box.innerHTML = `
                 <div style="display:flex; gap:8px; flex-direction:column;">
-                    <textarea id="reply-text-${idAlvo}" rows="2" placeholder="Escreva sua resposta..." style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none; resize:vertical;"></textarea>
+                    <textarea id="reply-text-${idAlvo}" maxlength="3000" rows="2" placeholder="Escreva sua resposta..." style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none; resize:vertical;"></textarea>
                     <div style="display:flex; gap:8px;">
                         <button onclick="enviarResposta(${idAlvo}, ${idPrincipal})" style="background:#10b981; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:0.85rem;">Enviar resposta</button>
                         <button onclick="carregarComentarios()" style="background:#e2e8f0; color:#0f172a; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:0.85rem;">Cancelar</button>
@@ -611,7 +556,7 @@
             const editBox = document.getElementById(`edit-box-${idComentario}`);
 
             editBox.innerHTML = `
-                <textarea id="edit-input-${idComentario}" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none; resize:vertical;" rows="3">${original}</textarea>
+                <textarea id="edit-input-${idComentario}" maxlength="3000" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none; resize:vertical;" rows="3">${escapeHTML(original)}</textarea>
                 <div style="display:flex; gap:8px; margin-top:6px;">
                     <button onclick="salvarEdicao(${idComentario})" style="background:#3b82f6; color:white; border:none; border-radius:4px; padding:6px 12px; font-weight:bold; font-size:0.8rem; cursor:pointer;">Salvar edição</button>
                     <button onclick="carregarComentarios()" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:4px; padding:6px 12px; font-weight:bold; font-size:0.8rem; cursor:pointer;">Cancelar</button>
@@ -632,28 +577,26 @@
         // INICIALIZAÇÃO DA APLICAÇÃO (Sessão & Artigo)
         // ---------------------------------------------------------
         document.addEventListener('DOMContentLoaded', () => {
-            // Sincronização e Ouvinte de Sessão em tempo real
-            dbClient.auth.onAuthStateChange(async (event, currentSession) => {
-                if (currentSession && currentSession.user) {
-                    await carregarDadosUsuario(currentSession.user);
-                } else {
-                    usuarioLogado = null;
-                    atualizarInterfaceUsuario();
-                }
-                window.carregarComentarios();
-            });
-
-            dbClient.auth.getSession().then(({ data: { session } }) => {
-                if (session) {
-                    carregarDadosUsuario(session.user).then(() => iniciarRenderizacaoArtigo());
-                } else {
-                    atualizarInterfaceUsuario();
-                    iniciarRenderizacaoArtigo();
-                }
+            iniciarRenderizacaoArtigo();
+            atualizarInterfaceUsuario();
+            // Contas e comentários entram depois do texto.
+            QPConta.quandoOcioso().then(cliente => {
+                dbClient = cliente;
+                // setTimeout: o Supabase trava se outra chamada for aguardada dentro deste callback.
+                dbClient.auth.onAuthStateChange((evento, sessao) => {
+                    if (evento === 'TOKEN_REFRESHED') return;
+                    setTimeout(async () => {
+                        await carregarDadosUsuario(sessao && sessao.user);
+                        atualizarInterfaceUsuario();
+                        window.carregarComentarios();
+                    }, 0);
+                });
+            }).catch(() => {
+                document.getElementById('comentarios-render').innerHTML = '<p class="no-comments">Comentários indisponíveis no momento.</p>';
             });
         });
     </script>
-    <script src="dados.js"></script>
+    <script src="/api/ai-cpus?mode=legacy-js&amp;view=links"></script>
     <script src="seo-tools.js"></script>
     <script src="article-cpu-links.js"></script>
 </body>

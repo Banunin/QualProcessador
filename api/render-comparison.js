@@ -184,25 +184,25 @@ function renderPage(a, b) {
     ]
   };
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
-  html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${attr(description)}">`);
-  html = html.replace(/<link rel="canonical" href="[^"]*">/i, `<link rel="canonical" href="${attr(canonical)}">`);
-  html = html.replace(/<meta property="og:title" content="[^"]*">/i, `<meta property="og:title" content="${attr(title)}">`);
-  html = html.replace(/<meta property="og:description" content="[^"]*">/i, `<meta property="og:description" content="${attr(description)}">`);
-  html = html.replace(/<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${attr(canonical)}">`);
-  html = html.replace('</head>', `    <link rel="alternate" type="application/json" href="${attr(apiUrl)}">\n    <script type="application/ld+json" id="qp-ssr-comparison-jsonld">${safeJson(jsonLd)}</script>\n</head>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
+  html = html.replace(/<meta name="description" content="[^"]*">/i, () => `<meta name="description" content="${attr(description)}">`);
+  html = html.replace(/<link rel="canonical" href="[^"]*">/i, () => `<link rel="canonical" href="${attr(canonical)}">`);
+  html = html.replace(/<meta property="og:title" content="[^"]*">/i, () => `<meta property="og:title" content="${attr(title)}">`);
+  html = html.replace(/<meta property="og:description" content="[^"]*">/i, () => `<meta property="og:description" content="${attr(description)}">`);
+  html = html.replace(/<meta property="og:url" content="[^"]*">/i, () => `<meta property="og:url" content="${attr(canonical)}">`);
+  html = html.replace('</head>', () => `    <link rel="alternate" type="application/json" href="${attr(apiUrl)}">\n    <script type="application/ld+json" id="qp-ssr-comparison-jsonld">${safeJson(jsonLd)}</script>\n</head>`);
 
-  html = html.replace('<h1 id="hero-title">Comparar Processadores</h1>', `<h1 id="hero-title">${esc(a.nome)} vs ${esc(b.nome)}</h1>`);
-  html = html.replace('<p id="hero-desc">Escolha dois processadores. A página mostra especificações, plataforma e resultados CPU-Z lado a lado.</p>', '<p id="hero-desc">Especificações, plataforma e resultados CPU-Z lado a lado.</p>');
-  html = html.replace('<section id="comparison" class="comparison">', '<section id="comparison" class="comparison active">');
-  html = html.replace('<div id="breadcrumb" class="breadcrumb"></div>', `<div id="breadcrumb" class="breadcrumb"><a href="/">Home</a> › <a href="/comparar">Comparar</a> › ${esc(a.nome)} vs ${esc(b.nome)}</div>`);
-  html = html.replace('<div class="comparison-title"><h2 id="comparison-heading"></h2><p id="comparison-lead"></p></div>', `<div class="comparison-title"><h2 id="comparison-heading">${esc(a.nome)} vs ${esc(b.nome)}</h2><p id="comparison-lead">Comparação baseada nas fichas técnicas e benchmarks cadastrados no QualProcessador.</p></div>`);
-  html = html.replace('<div id="cpu-heads" class="cpu-heads"></div>', `<div id="cpu-heads" class="cpu-heads">${cpuHead(a)}${cpuHead(b)}</div>`);
-  html = html.replace('<div id="score-grid" class="score-grid"></div>', `<div id="score-grid" class="score-grid">${scoreCard('CPU-Z Single Thread', a, b, 'notaJogos')}${scoreCard('CPU-Z Multi Thread', a, b, 'notaTrabalho')}</div>`);
-  html = html.replace('<table class="spec-table"><thead id="spec-head"></thead><tbody id="spec-body"></tbody></table>', `<table class="spec-table"><thead id="spec-head"><tr><th>Especificação</th><th>${esc(a.nome)}</th><th>${esc(b.nome)}</th></tr></thead><tbody id="spec-body">${specRows(a, b)}</tbody></table>`);
-  html = html.replace('<div id="summary-card" class="summary-card"></div>', `<div id="summary-card" class="summary-card">${summary(a, b)}</div>`);
-  html = html.replace('<div id="related-grid" class="related-grid"></div>', `<div id="related-grid" class="related-grid">${renderRelated(a, b)}</div>`);
-  html = html.replace('<section id="empty-intro" class="empty-intro">', '<section id="empty-intro" class="empty-intro" style="display:none">');
+  html = html.replace('<h1 id="hero-title">Comparar Processadores</h1>', () => `<h1 id="hero-title">${esc(a.nome)} vs ${esc(b.nome)}</h1>`);
+  html = html.replace('<p id="hero-desc">Escolha dois processadores. A página mostra especificações, plataforma e resultados CPU-Z lado a lado.</p>', () => '<p id="hero-desc">Especificações, plataforma e resultados CPU-Z lado a lado.</p>');
+  html = html.replace('<section id="comparison" class="comparison">', () => '<section id="comparison" class="comparison active">');
+  html = html.replace('<div id="breadcrumb" class="breadcrumb"></div>', () => `<div id="breadcrumb" class="breadcrumb"><a href="/">Home</a> › <a href="/comparar">Comparar</a> › ${esc(a.nome)} vs ${esc(b.nome)}</div>`);
+  html = html.replace('<div class="comparison-title"><h2 id="comparison-heading"></h2><p id="comparison-lead"></p></div>', () => `<div class="comparison-title"><h2 id="comparison-heading">${esc(a.nome)} vs ${esc(b.nome)}</h2><p id="comparison-lead">Comparação baseada nas fichas técnicas e benchmarks cadastrados no QualProcessador.</p></div>`);
+  html = html.replace('<div id="cpu-heads" class="cpu-heads"></div>', () => `<div id="cpu-heads" class="cpu-heads">${cpuHead(a)}${cpuHead(b)}</div>`);
+  html = html.replace('<div id="score-grid" class="score-grid"></div>', () => `<div id="score-grid" class="score-grid">${scoreCard('CPU-Z Single Thread', a, b, 'notaJogos')}${scoreCard('CPU-Z Multi Thread', a, b, 'notaTrabalho')}</div>`);
+  html = html.replace('<table class="spec-table"><thead id="spec-head"></thead><tbody id="spec-body"></tbody></table>', () => `<table class="spec-table"><thead id="spec-head"><tr><th>Especificação</th><th>${esc(a.nome)}</th><th>${esc(b.nome)}</th></tr></thead><tbody id="spec-body">${specRows(a, b)}</tbody></table>`);
+  html = html.replace('<div id="summary-card" class="summary-card"></div>', () => `<div id="summary-card" class="summary-card">${summary(a, b)}</div>`);
+  html = html.replace('<div id="related-grid" class="related-grid"></div>', () => `<div id="related-grid" class="related-grid">${renderRelated(a, b)}</div>`);
+  html = html.replace('<section id="empty-intro" class="empty-intro">', () => '<section id="empty-intro" class="empty-intro" style="display:none">');
   return html;
 }
 
@@ -245,7 +245,7 @@ function responderComparisonJson(req, res, a, b) {
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.setHeader('Link', `<${comparison.canonical_url}>; rel="canonical", <${BASE_URL}/dados.json>; rel="describedby"; type="application/json"`);
   if (req.method === 'HEAD') return res.end();
-  return res.end(JSON.stringify({ source: 'QualProcessador', language: 'pt-BR', dataset: datasetPublico(), comparison }, null, 2));
+  return res.end(JSON.stringify({ source: 'QualProcessador', language: 'pt-BR', dataset: datasetPublico(), comparison }));
 }
 
 module.exports = function handler(req, res) {

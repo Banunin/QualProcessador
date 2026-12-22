@@ -75,6 +75,22 @@ def preparar_identidade(cpus):
         cpu["canonical_url"] = f"{BASE_URL}/cpu/{marca}/{cpu['slug']}"
 
 
+def preparar_fotos(cpus):
+    """Evita imagem quebrada: sem o arquivo em img/, usa a ilustração da marca.
+
+    O nome original fica em fotoPendente; ao colocar o arquivo em img/, a próxima
+    execução volta a usá-lo sozinha.
+    """
+    for cpu in cpus:
+        pendente = str(cpu.get("fotoPendente") or "")
+        if pendente and (ROOT / "img" / pendente).is_file():
+            cpu["foto"] = pendente
+            del cpu["fotoPendente"]
+        elif cpu.get("foto") and not (ROOT / "img" / str(cpu["foto"])).is_file():
+            cpu["fotoPendente"] = cpu["foto"]
+            cpu["foto"] = "cpu-amd.webp" if normalizar(cpu.get("marca")) == "amd" else "cpu-intel.webp"
+
+
 def score_relacao(a, b):
     score = 0
     if normalizar(a.get("marca") or a.get("fabricante")) == normalizar(b.get("marca") or b.get("fabricante")):
@@ -249,6 +265,7 @@ def escrever_compatibilidade(payload):
 def main():
     anterior = carregar_payload()
     cpus = anterior["processors"]
+    preparar_fotos(cpus)
     preparar_identidade(cpus)
     preparar_relacoes(cpus)
     validar(cpus)

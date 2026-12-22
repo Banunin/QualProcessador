@@ -35,6 +35,14 @@ function legacyJs(req, res) {
     source_of_truth: BASE_URL + '/dados.json'
   };
   if (req.method === 'HEAD') return responderJs(res, 200, '');
+  // Artigos só precisam reconhecer nomes e criar links: 5% do tamanho do banco completo.
+  if (normalizar(req.query.view) === 'links') {
+    const links = dataset.processors.map(cpu => ({
+      id: cpu.id, nome: cpu.nome, marca: cpu.marca, slug: slugCpu(cpu),
+      soquete: cpu.soquete, cores: cpu.cores, threads: cpu.threads
+    }));
+    return responderJs(res, 200, `const listaDeCpus = ${JSON.stringify(links)};`);
+  }
   return responderJs(res, 200, [
     '// Compatibilidade gerada em tempo de requisição a partir de /dados.json.',
     '// A fonte canônica é dados.json; este endpoint apenas preserva o contrato listaDeCpus do frontend.',
@@ -45,7 +53,7 @@ function legacyJs(req, res) {
 }
 
 function individual(req, res) {
-  const identificador = String(req.query.cpu || req.query.slug || req.query.id || req.query.entity_id || '').trim();
+  const identificador = String(req.query.cpu || req.query.slug || req.query.id || req.query.entity_id || '').trim().slice(0, 200);
   if (!identificador) {
     return responderJson(res, 400, {
       error: 'missing_cpu_identifier',
@@ -93,6 +101,22 @@ function possuiVideoIntegrado(cpu) {
   );
 }
 
+// "AMD Ryzen 5 5600X" -> ryzen-5, "Intel Core Ultra 7 265K" -> core-ultra-7, "Intel Xeon E5-..." -> xeon
+function linhaCpu(cpu) {
+  const m = normalizar(cpu.nome).match(/ryzen-threadripper|ryzen-(?:ai-)?\d|athlon|core-ultra-\d|core-i\d|core-\d|pentium|celeron|xeon/);
+  return m ? m[0].replace('ryzen-ai-', 'ryzen-') : '';
+}
+
+function anoCpu(cpu) {
+  const m = String(cpu.lancamento || '').match(/(?:19|20)\d{2}/);
+  return m ? Number(m[0]) : 0;
+}
+
+function pontosCpu(valor) {
+  const n = Number(valor);
+  return Number.isFinite(n) && n >= 100 ? n : 0;
+}
+
 function cpuCardPublica(cpu) {
   return {
     id: cpu.id,
@@ -106,6 +130,9 @@ function cpuCardPublica(cpu) {
     tdp: cpu.tdp ?? null,
     soquete: cpu.soquete || cpu.socket || null,
     video: cpu.video ?? null,
+    lancamento: cpu.lancamento ?? null,
+    notaJogos: pontosCpu(cpu.notaJogos) || null,
+    notaTrabalho: pontosCpu(cpu.notaTrabalho) || null,
     slug: slugCpu(cpu),
     url: urlCpu(cpu)
   };
@@ -141,8 +168,9 @@ function catalog(req, res) {
   const socket = normalizar(req.query.socket || req.query.soquete || '');
   const familia = normalizar(req.query.family || req.query.familia || '');
   const geracao = normalizar(req.query.generation || req.query.geracao || '');
+  const linha = normalizar(req.query.line || req.query.linha || '');
   const video = normalizar(req.query.video || '');
-  const busca = normalizar(req.query.q || '');
+  const busca = normalizar(String(req.query.q || '').slice(0, 100));
   const view = normalizar(req.query.view || 'full');
   const sort = normalizar(req.query.sort || 'id-asc');
   const offset = Math.max(0, Number.parseInt(req.query.offset || '0', 10) || 0);
@@ -156,6 +184,7 @@ function catalog(req, res) {
   if (socket) filtradas = filtradas.filter(cpu => normalizar(cpu.soquete || cpu.socket) === socket);
   if (familia) filtradas = filtradas.filter(cpu => normalizar(cpu.familia || cpu.relations?.family) === familia);
   if (geracao) filtradas = filtradas.filter(cpu => normalizar(cpu.geracao || cpu.relations?.generation) === geracao);
+  if (linha) filtradas = filtradas.filter(cpu => linhaCpu(cpu) === linha);
   if (video === 'sim') filtradas = filtradas.filter(possuiVideoIntegrado);
   if (video === 'nao') filtradas = filtradas.filter(cpu => !possuiVideoIntegrado(cpu));
   if (busca) filtradas = filtradas.filter(cpu => {
@@ -171,6 +200,12 @@ function catalog(req, res) {
     filtradas.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
   } else if (sort === 'nome-asc' || sort === 'name-asc') {
     filtradas.sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR'));
+  } else if (sort === 'lancamento-desc') {
+    filtradas.sort((a, b) => anoCpu(b) - anoCpu(a) || Number(b.id || 0) - Number(a.id || 0));
+  } else if (sort === 'single-desc') {
+    filtradas.sort((a, b) => pontosCpu(b.notaJogos) - pontosCpu(a.notaJogos) || Number(a.id || 0) - Number(b.id || 0));
+  } else if (sort === 'multi-desc') {
+    filtradas.sort((a, b) => pontosCpu(b.notaTrabalho) - pontosCpu(a.notaTrabalho) || Number(a.id || 0) - Number(b.id || 0));
   } else {
     filtradas.sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
   }
@@ -205,6 +240,7 @@ function catalog(req, res) {
       socket: socket || null,
       family: familia || null,
       generation: geracao || null,
+      line: linha || null,
       video: video || null,
       q: busca || null
     },
@@ -234,9 +270,10 @@ module.exports = function handler(req, res) {
     return catalog(req, res);
   } catch (error) {
     if (normalizar(req.query.mode) === 'legacy-js') {
-      return responderJs(res, 500, `console.error(${JSON.stringify('Falha ao carregar dados.json: ' + error.message)}); const listaDeCpus = [];`);
+      return responderJs(res, 500, 'const listaDeCpus = [];');
     }
-    return responderJson(res, 500, { error: 'cpu_catalog_unavailable', message: error.message });
+    console.error('cpu_catalog_unavailable:', error);
+    return responderJson(res, 500, { error: 'cpu_catalog_unavailable', message: 'Serviço temporariamente indisponível.' });
   }
 };
 

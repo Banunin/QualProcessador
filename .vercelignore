@@ -1,0 +1,9 @@
+# Arquivos de manutenção: ficam no GitHub, mas não precisam ser públicos no site.
+*.py
+scripts
+data
+supabase
+.github
+.vscode
+EXPLICANDO*.txt
+ryzen4500ima.png

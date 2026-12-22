@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="mobile-port.css">
+    <link rel="stylesheet" href="/mobile-port.css">
     <link rel="icon" href="img/icon.ico" type="image/x-icon">
 
     <title>QualProcessador | Fichas técnicas, CPU-Z e comparação de processadores</title>
@@ -93,8 +93,8 @@
 
     <nav class="portal-nav">
         <div class="nav-container">
-            <a id="aba-home" class="nav-link active">Home</a>
-            <a id="aba-cpus" class="nav-link">CPUs</a>
+            <a id="aba-home" href="#home" class="nav-link active">Home</a>
+            <a id="aba-cpus" href="#cpus" class="nav-link">CPUs</a>
             <a href="/comparar" class="nav-link">Comparar</a>
             <a href="analises.html" class="nav-link">Artigos</a>
             <a href="forum.html" class="nav-link">Fórum</a>
@@ -134,9 +134,16 @@
                     <label for="filtro-socket">Socket</label>
                     <select id="filtro-socket" class="filter-select">
                         <option value="todos">Todos</option>
-                        <option value="am4">AM4</option>
                         <option value="am5">AM5</option>
+                        <option value="am4">AM4</option>
+                        <option value="lga1851">LGA1851</option>
                         <option value="lga1700">LGA1700</option>
+                        <option value="lga1200">LGA1200</option>
+                        <option value="lga1151-v2">LGA1151 v2</option>
+                        <option value="lga1151">LGA1151</option>
+                        <option value="lga1150">LGA1150</option>
+                        <option value="lga1155">LGA1155</option>
+                        <option value="lga1156">LGA1156</option>
                     </select>
                 </div>
 
@@ -150,16 +157,38 @@
                 </div>
 
                 <div class="filter-group">
-                    <label for="filtro-preco">Classificação</label>
-                    <select id="filtro-preco" class="filter-select">
-                        <option value="todos">Padrão</option>
+                    <label for="filtro-linha">Linha</label>
+                    <select id="filtro-linha" class="filter-select">
+                        <option value="todos">Todas</option>
+                        <optgroup label="AMD">
+                        <option value="ryzen-9">Ryzen 9</option>
+                        <option value="ryzen-7">Ryzen 7</option>
+                        <option value="ryzen-5">Ryzen 5</option>
+                        <option value="ryzen-3">Ryzen 3</option>
+                        <option value="athlon">Athlon</option>
+                        </optgroup>
+                        <optgroup label="Intel">
+                        <option value="core-ultra-9">Core Ultra 9</option>
+                        <option value="core-ultra-7">Core Ultra 7</option>
+                        <option value="core-ultra-5">Core Ultra 5</option>
+                        <option value="core-i9">Core i9</option>
+                        <option value="core-i7">Core i7</option>
+                        <option value="core-i5">Core i5</option>
+                        <option value="core-i3">Core i3</option>
+                        <option value="pentium">Pentium</option>
+                        <option value="celeron">Celeron</option>
+                        <option value="xeon">Xeon</option>
+                        </optgroup>
                     </select>
                 </div>
 
                 <div class="filter-group">
                     <label for="ordenar-por">Ordenar por</label>
                     <select id="ordenar-por" class="filter-select">
-                        <option value="padrao">Mais relevantes</option>
+                        <option value="lancamento-desc">Mais recentes</option>
+                        <option value="single-desc">Maior CPU-Z Single</option>
+                        <option value="multi-desc">Maior CPU-Z Multi</option>
+                        <option value="nome-asc">Nome (A a Z)</option>
                     </select>
                 </div>
             </div>

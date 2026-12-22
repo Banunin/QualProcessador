@@ -98,9 +98,9 @@ function renderPage(article) {
   if (article.dataPublicacao) jsonLd.datePublished = article.dataPublicacao;
   if (article.dataModificacao) jsonLd.dateModified = article.dataModificacao;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
-  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?\s*>/i, `<meta name="description" content="${attr(description)}">`);
-  html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?\s*>/i, '<meta name="robots" content="index,follow,max-image-preview:large">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
+  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?\s*>/i, () => `<meta name="description" content="${attr(description)}">`);
+  html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?\s*>/i, () => '<meta name="robots" content="index,follow,max-image-preview:large">');
   const extraHead = [
     `<link rel="canonical" href="${attr(canonical)}">`, '<meta property="og:type" content="article">',
     `<meta property="og:title" content="${attr(title)}">`, `<meta property="og:description" content="${attr(description)}">`,
@@ -110,8 +110,8 @@ function renderPage(article) {
     '<meta name="twitter:card" content="summary_large_image">',
     `<script type="application/ld+json" id="qp-ssr-article-jsonld">${safeJson(jsonLd)}</script>`, NAV_CSS
   ].filter(Boolean).join('\n    ');
-  html = html.replace('</head>', `    ${extraHead}\n</head>`);
-  html = html.replace(/<main id="conteudo-artigo-dinamico">[\s\S]*?<\/main>/i, renderArticleMain(article));
+  html = html.replace('</head>', () => `    ${extraHead}\n</head>`);
+  html = html.replace(/<main id="conteudo-artigo-dinamico">[\s\S]*?<\/main>/i, () => renderArticleMain(article));
   html = replacePrimaryNav(html, 'articles', { userSlot: '<div id="user-nav-container" class="user-nav-area"></div>' });
   return html;
 }

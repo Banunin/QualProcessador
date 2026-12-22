@@ -161,12 +161,13 @@
     function aprimorarComparacaoInterna() {
         const resultado = document.getElementById('resultado-comparacao');
         if (!resultado) return;
+        // Só escreve quando muda: escrever sempre dispararia o MutationObserver de novo, sem fim.
+        const definir = (el, texto) => { if (el && el.textContent !== texto) el.textContent = texto; };
         const aplicar = () => {
-            const h3 = resultado.querySelector('h3');
-            if (h3) h3.textContent = 'Resultados do CPU-Z';
+            definir(resultado.querySelector('h3'), 'Resultados do CPU-Z');
             const h4s = resultado.querySelectorAll('h4');
-            if (h4s[0]) h4s[0].textContent = 'CPU-Z Single Thread';
-            if (h4s[1]) h4s[1].textContent = 'CPU-Z Multi Thread';
+            definir(h4s[0], 'CPU-Z Single Thread');
+            definir(h4s[1], 'CPU-Z Multi Thread');
             resultado.querySelectorAll('strong').forEach(strong => { if (/NaN\s*pts/i.test(strong.textContent)) strong.textContent = 'N/A'; });
         };
         if ('MutationObserver' in window) new MutationObserver(aplicar).observe(resultado, { childList: true, subtree: true });

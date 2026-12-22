@@ -79,7 +79,7 @@ function renderTopic(topic) {
 }
 
 function injectHead(html, title, description, canonical, jsonLd) {
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
   const block = [
     `<meta name="description" content="${attr(description)}">`,
     '<meta name="robots" content="index,follow,max-image-preview:large">',
@@ -91,7 +91,7 @@ function injectHead(html, title, description, canonical, jsonLd) {
     '<meta property="og:locale" content="pt_BR">',
     `<script type="application/ld+json" id="qp-ssr-forum-jsonld">${safeJson(jsonLd)}</script>`
   ].join('\n    ');
-  return html.replace('</head>', `    ${block}\n</head>`);
+  return html.replace('</head>', () => `    ${block}\n</head>`);
 }
 
 function injectCanonicalNav(html) {
@@ -119,7 +119,7 @@ async function renderPage(req) {
       about: { '@type': 'Thing', name: 'Discussões de hardware da comunidade' }
     };
     html = injectHead(html, title, description, canonical, jsonLd);
-    html = html.replace('<div class="main-forum-area" id="render-target"></div>', `<div class="main-forum-area" id="render-target">${renderList(topics)}</div>`);
+    html = html.replace('<div class="main-forum-area" id="render-target"></div>', () => `<div class="main-forum-area" id="render-target">${renderList(topics)}</div>`);
     return injectCanonicalNav(html);
   }
 
@@ -134,7 +134,7 @@ async function renderPage(req) {
     const description = 'O tópico solicitado não foi localizado no fórum QualProcessador.';
     const canonical = `${BASE_URL}/forum?id=${id}`;
     html = injectHead(html, title, description, canonical, { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: canonical });
-    html = html.replace('<div class="main-forum-area" id="render-target"></div>', '<div class="main-forum-area" id="render-target"><section class="forum-action-header"><h1>Tópico não encontrado</h1><p>Esta discussão não está disponível.</p></section></div>');
+    html = html.replace('<div class="main-forum-area" id="render-target"></div>', () => '<div class="main-forum-area" id="render-target"><section class="forum-action-header"><h1>Tópico não encontrado</h1><p>Esta discussão não está disponível.</p></section></div>');
     return injectCanonicalNav(html);
   }
 
@@ -150,7 +150,7 @@ async function renderPage(req) {
     isPartOf: { '@type': 'WebSite', name: 'QualProcessador', url: BASE_URL + '/' }
   };
   html = injectHead(html, title, description, canonical, jsonLd);
-  html = html.replace('<div class="main-forum-area" id="render-target"></div>', `<div class="main-forum-area" id="render-target">${renderTopic(topic)}</div>`);
+  html = html.replace('<div class="main-forum-area" id="render-target"></div>', () => `<div class="main-forum-area" id="render-target">${renderTopic(topic)}</div>`);
   return injectCanonicalNav(html);
 }
 

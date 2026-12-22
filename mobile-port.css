@@ -264,7 +264,8 @@ img, video, iframe, svg, canvas { max-width: 100%; }
   .card-spec-item strong { font-size: .95rem !important; }
   .card-spec-item span { font-size: .58rem !important; }
 
-  .top-specs-bar { grid-template-columns: minmax(0, 1fr) !important; }
+  .top-specs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .top-specs-bar .spec-box:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .article-content { padding: 18px 16px !important; }
   .article-meta { gap: 8px !important; font-size: .78rem !important; }

@@ -4,7 +4,7 @@
 
 Idioma principal: pt-BR
 URL canônica atual: https://qualprocessador.vercel.app/
-Processadores catalogados: 223
+Processadores catalogados: 460
 Artigos catalogados: 2
 
 ## Tipos de conteúdo

@@ -133,7 +133,16 @@ if (intel) {
   assert.strictEqual(payload.comparison.fields.notaJogos.label, 'CPU-Z Benchmark 17 Single Thread');
 }
 
+// Segurança: texto da URL nunca pode chegar ao HTML da ficha.
+const renderSection = require('../api/render-static-section');
+res = call(renderSection, { page: 'cpu', marca: '', cpu: `</script><script>alert(1)</script>/${ryzen.slug}` });
+assert.ok(!res.body.includes('alert(1)'), 'render-cpu reflete texto da URL (XSS)');
+
 const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+const cabecalhos = JSON.stringify(vercel.headers || []);
+for (const nome of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Frame-Options']) {
+  assert.ok(cabecalhos.includes(nome), `cabeçalho de segurança ausente: ${nome}`);
+}
 const routes = JSON.stringify(vercel.rewrites || []);
 assert.ok(routes.includes('/dados.js') && routes.includes('mode=legacy-js'), 'rewrite do adaptador dados.js ausente');
 assert.ok(routes.includes('/api/cpu/:cpu') && routes.includes('mode=single'), 'rewrite da API individual ausente');
