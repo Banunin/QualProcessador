@@ -246,7 +246,6 @@ function renderPage(cpu) {
   html = html.replace('<script src="dados.js"></script>', () => `<script>const listaDeCpus = ${safeJson([cpu])};</script>`);
   html = html.replace("const marca = urlParams.get('marca');", () => `const marca = urlParams.get('marca') || ${safeJson(String(cpu.marca || ''))};`);
   html = html.replace("const cpuSlug = urlParams.get('cpu');", () => `const cpuSlug = urlParams.get('cpu') || ${safeJson(slugCpu(cpu))};`);
-  html = html.replace('</body>', () => '<script src="/details-compare-loader.js" defer></script>\n</body>');
   return html;
 }
 

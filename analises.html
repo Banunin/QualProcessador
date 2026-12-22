@@ -49,7 +49,7 @@
         <h1>Artigos</h1>
         <p>Guias, testes e artigos sobre hardware, do básico aos detalhes técnicos.</p>
         <div class="search-magazine">
-            <input type="text" placeholder="Buscar artigos" aria-label="Buscar artigos">
+            <input id="busca-artigos" type="search" placeholder="Buscar artigos" aria-label="Buscar artigos">
             <button type="button">Procurar</button>
         </div>
     </header>
@@ -62,27 +62,46 @@
         </div>
     </nav>
     <main class="container">
+        <!-- Lista gerada de artigos.json por sincronizar_rotas_artigos.py. -->
         <div class="articles-list">
-            <a href="ler-artigo.html?id=101" class="article-card-horizontal">
-                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=600&auto=format&fit=crop');"></div>
+            <!-- artigos:inicio -->
+            <a href="/elg/2026/08/review-powerbank-elg-PB200BK-20.000mAh" class="article-card-horizontal">
+                <div class="article-image" style="background-image: url('/img/photo_5_2026-08-04_16-58-55.webp');"></div>
                 <div class="article-content">
-                    <span class="article-tag" style="color: #10b981;">Guia de Hardware</span>
-                    <h2>O que é uma APU? CPU e vídeo integrado no mesmo processador</h2>
-                    <p>Como o vídeo integrado usa a memória RAM, quando uma APU faz sentido e quais são seus principais limites.</p>
-                    <div class="article-meta"><span>Agosto de 2026</span><span>5 min de leitura</span></div>
-                </div>
-            </a>
-            <a href="ler-artigo.html?id=102" class="article-card-horizontal">
-                <div class="article-image" style="background-image: url('https://github.com/Banunin/QualProcessador/blob/main/img/photo_5_2026-08-04_16-58-55.webp?raw=true');"></div>
-                <div class="article-content">
-                    <span class="article-tag" style="color: #ef4444;">Análise</span>
+                    <span class="article-tag">Guia de Hardware • Review</span>
                     <h2>Análise: PowerBank Elg PB200BK 20.000mAh</h2>
-                    <p>Teste do modelo de 20.000 mAh com observações de autonomia, recarga, construção e uso diário.</p>
+                    <p>Vale a pena comprar a Power Bank ELG de R$ 130? Eu testei o modelo e mostro os resultados reais de autonomia, velocidade de carregamento, qualidade de construção e custo-benefício.</p>
                     <div class="article-meta"><span>04/08/2026</span><span>2 min de leitura</span></div>
                 </div>
             </a>
+            <a href="/amd/o-que-e-uma-APU" class="article-card-horizontal">
+                <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&amp;w=600&amp;auto=format&amp;fit=crop');"></div>
+                <div class="article-content">
+                    <span class="article-tag">Guia de Hardware</span>
+                    <h2>O que é uma APU? CPU e vídeo integrado no mesmo processador</h2>
+                    <p>Entenda o que é uma APU, como o vídeo integrado usa a memória RAM, onde esse tipo de processador faz sentido e quais são seus principais limites.</p>
+                    <div class="article-meta"><span>Agosto de 2026</span><span>5 min de leitura</span></div>
+                </div>
+            </a>
+            <!-- artigos:fim -->
         </div>
+        <p id="sem-artigos" hidden>Nenhum artigo encontrado para essa busca.</p>
     </main>
     <footer>&copy; 2026 QualProcessador</footer>
+    <script>
+        (function () {
+            const campo = document.getElementById('busca-artigos');
+            const limpo = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            const cartoes = [...document.querySelectorAll('.article-card-horizontal')].map(el => [el, limpo(el.textContent)]);
+            function filtrar() {
+                const termos = limpo(campo.value).split(/\s+/).filter(Boolean);
+                let vistos = 0;
+                cartoes.forEach(([el, texto]) => { const ok = termos.every(t => texto.includes(t)); el.style.display = ok ? '' : 'none'; if (ok) vistos++; });
+                document.getElementById('sem-artigos').hidden = vistos > 0;
+            }
+            campo.addEventListener('input', filtrar);
+            document.querySelector('.search-magazine button').addEventListener('click', filtrar);
+        })();
+    </script>
 </body>
 </html>

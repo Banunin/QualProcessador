@@ -303,7 +303,7 @@
         if (!cpu && marca && cpuSlug && window.QPSeo) {
             cpu = QPSeo.resolverSlug(cpuSlug, listaDeCpus, marca);
         }
-        if (cpu) idCpu = cpu.id;
+        if (cpu) { idCpu = cpu.id; window.QPCpuAtual = cpu; }
         const container = document.getElementById('conteudo-dinamico');
 
         if (cpu) {
@@ -490,11 +490,10 @@
                         <div id="panel-comparar" class="tab-panel">
                             <div class="panel-card">
                                 <h2>Comparar</h2>
-                                <p>Selecione outro processador para comparar com <strong>${cpu.nome}</strong>.</p>
-                                <select id="comparador-select" style="width:100%;padding:14px;font-size:15px; border:1px solid #cbd5e1; border-radius:10px; margin-top:15px; margin-bottom:25px; outline:none; font-family:'Poppins', sans-serif;">
-                                    <option value="">Selecione um processador...</option>
-                                    ${listaDeCpus.filter(c=>c.id!==cpu.id).map(c=>`<option value="${c.id}">${c.nome}</option>`).join("")}
-                                </select>
+                                <p>Escolha outro processador para comparar com <strong>${cpu.nome}</strong>.</p>
+                                <input id="comparador-busca" type="text" placeholder="Digite o modelo: 5600, i5-12400F..." aria-label="Processador para comparar" autocomplete="off" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;font-family:'Poppins',sans-serif;">
+                                <select id="comparador-select" hidden></select>
+                                <div style="height:25px"></div>
                                 <div id="resultado-comparacao"></div>
                             </div>
                         </div>
@@ -914,6 +913,8 @@
             }
         });
     </script>
+    <script src="/cpu-autocomplete.js" defer></script>
+    <script src="/details-compare-loader.js" defer></script>
     <script src="details-seo-enhancer.js?v=20261222"></script>
 </body>
 </html>

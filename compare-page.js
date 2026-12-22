@@ -2,17 +2,14 @@
     'use strict';
 
     const BASE='https://qualprocessador.vercel.app';
-    const SEARCH_DELAY=180;
     const $=id=>document.getElementById(id);
     const status=$('picker-status');
     const inputA=$('cpu-a');
     const inputB=$('cpu-b');
     const btn=$('btn-comparar');
-    const cache=new Map();
 
-    if(!status||!inputA||!inputB||!btn)return;
+    if(!status||!inputA||!inputB||!btn||!window.QPBuscaCpu)return;
 
-    function normalize(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
     function esc(texto){return String(texto==null?'':texto).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
     function valor(v){return v===undefined||v===null||String(v).trim()===''?'—':String(v)}
     function pontos(v){if(v===undefined||v===null||String(v).trim()===''||String(v).toUpperCase()==='N/A')return 'N/A';const n=Number.parseInt(v,10);return Number.isFinite(n)&&n>=100?n.toLocaleString('pt-BR')+' pts':'N/A'}
@@ -64,49 +61,13 @@
         document.head.appendChild(script);
     }
 
-    async function searchCpu(query,limit,signal){
-        const params=new URLSearchParams({q:query,type:'cpu',limit:String(limit||8)});
-        const response=await fetch(`/api/search?${params.toString()}`,{signal,headers:{Accept:'application/json'},credentials:'same-origin'});
-        if(!response.ok)throw new Error(`HTTP ${response.status}`);
-        const payload=await response.json();
-        return Array.isArray(payload.items)?payload.items:[];
-    }
-
-    function setupAutocomplete(input,datalist){
-        let timer=null;
-        let controller=null;
-        input.addEventListener('input',()=>{
-            clearTimeout(timer);
-            if(controller)controller.abort();
-            const query=input.value.trim();
-            if(!query){datalist.replaceChildren();return}
-            timer=setTimeout(async()=>{
-                controller=new AbortController();
-                try{
-                    const items=await searchCpu(query,8,controller.signal);
-                    const fragment=document.createDocumentFragment();
-                    items.forEach(item=>{
-                        cache.set(normalize(item.title),item);
-                        const option=document.createElement('option');
-                        option.value=item.title;
-                        option.label=item.hints&&item.hints.socket?String(item.hints.socket).toUpperCase():'Ficha técnica';
-                        fragment.appendChild(option);
-                    });
-                    datalist.replaceChildren(fragment);
-                }catch(error){if(!error||error.name!=='AbortError')datalist.replaceChildren()}
-            },SEARCH_DELAY);
-        });
-    }
-
-    async function resolveInput(value){
-        const text=String(value||'').trim();
+    // Guarda o que foi escolhido na lista; se o texto mudar depois, vale o texto.
+    const escolhidas=new Map();
+    async function resolveInput(input){
+        const text=input.value.trim();
         if(!text)return null;
-        const cached=cache.get(normalize(text));
-        if(cached)return cached;
-        const items=await searchCpu(text,5);
-        items.forEach(item=>cache.set(normalize(item.title),item));
-        const exact=items.find(item=>normalize(item.title)===normalize(text));
-        return exact||items[0]||null;
+        const escolhida=escolhidas.get(input);
+        return escolhida&&escolhida.nome===text?escolhida:window.QPBuscaCpu.resolver(text);
     }
 
     async function fetchComparisonKey(key){
@@ -130,6 +91,8 @@
 
         inputA.value=a.nome;
         inputB.value=b.nome;
+        escolhidas.set(inputA,a);
+        escolhidas.set(inputB,b);
         showStatus('');
         $('comparison').classList.add('active');
         $('empty-intro').style.display='none';
@@ -199,16 +162,32 @@
         }catch(_){showStatus('Não foi possível carregar esta comparação agora.');return false}
     }
 
-    setupAutocomplete(inputA,$('lista-cpus-a'));
-    setupAutocomplete(inputB,$('lista-cpus-b'));
+    function ligarBusca(input,outro){
+        const selecionada=campo=>{const cpu=escolhidas.get(campo);return cpu&&cpu.nome===campo.value.trim()?cpu:null};
+        window.QPBuscaCpu.ligar(input,{
+            parecidoCom:()=>selecionada(outro),
+            excluir:()=>{const cpu=selecionada(outro);return cpu?cpu.id:null},
+            aoEscolher:cpu=>{
+                escolhidas.set(input,cpu);
+                showStatus('');
+                if(outro.value.trim())btn.click();
+                else setTimeout(()=>outro.focus(),0);
+            }
+        });
+    }
+    ligarBusca(inputA,inputB);
+    ligarBusca(inputB,inputA);
 
     btn.addEventListener('click',async()=>{
+        // "5600 vs 12400F" em um campo só também funciona.
+        const juntos=inputA.value.match(/^(.+?)\s+(?:vs\.?|versus|x)\s+(.+)$/i);
+        if(juntos&&!inputB.value.trim()){inputA.value=juntos[1];inputB.value=juntos[2]}
         btn.disabled=true;
         showStatus('Localizando os processadores...');
         try{
-            const [a,b]=await Promise.all([resolveInput(inputA.value),resolveInput(inputB.value)]);
+            const [a,b]=await Promise.all([resolveInput(inputA),resolveInput(inputB)]);
             if(!a||!b){showStatus('Não encontrei um dos processadores. Tente digitar apenas o modelo ou escolha uma sugestão.');return}
-            if(a.entity_id&&b.entity_id&&a.entity_id===b.entity_id){showStatus('Escolha dois processadores diferentes.');return}
+            if(a.slug===b.slug){showStatus('Escolha dois processadores diferentes.');return}
             if(!a.slug||!b.slug){showStatus('Não foi possível resolver um dos processadores.');return}
             const comparison=await fetchComparisonKey(`${a.slug}-vs-${b.slug}`);
             renderComparison(comparison,'push');

@@ -75,8 +75,14 @@ def preparar_identidade(cpus):
         cpu["canonical_url"] = f"{BASE_URL}/cpu/{marca}/{cpu['slug']}"
 
 
+def foto_provisoria(cpu):
+    if normalizar(cpu.get("marca")) != "amd":
+        return "cpu-intel.webp"
+    return "placeholder.webp" if "ryzen" in normalizar(cpu.get("nome")) else "cpu-amd.webp"
+
+
 def preparar_fotos(cpus):
-    """Evita imagem quebrada: sem o arquivo em img/, usa a ilustração da marca.
+    """Evita imagem quebrada: sem o arquivo em img/, usa a imagem provisória da linha.
 
     O nome original fica em fotoPendente; ao colocar o arquivo em img/, a próxima
     execução volta a usá-lo sozinha.
@@ -88,7 +94,9 @@ def preparar_fotos(cpus):
             del cpu["fotoPendente"]
         elif cpu.get("foto") and not (ROOT / "img" / str(cpu["foto"])).is_file():
             cpu["fotoPendente"] = cpu["foto"]
-            cpu["foto"] = "cpu-amd.webp" if normalizar(cpu.get("marca")) == "amd" else "cpu-intel.webp"
+            cpu["foto"] = foto_provisoria(cpu)
+        elif cpu.get("foto") == "cpu-amd.webp":
+            cpu["foto"] = foto_provisoria(cpu)
 
 
 def score_relacao(a, b):

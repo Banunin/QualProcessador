@@ -59,7 +59,7 @@ jobs:
         run: rm -f dados.js
       - name: Commit generated knowledge, discovery and routes when changed
         run: |
-          git add dados.json sitemap.xml sitemap.md llms.txt ai-index.json image-index.json feed.xml vercel.json
+          git add dados.json sitemap.xml sitemap.md llms.txt ai-index.json image-index.json feed.xml vercel.json analises.html
           if git diff --cached --quiet; then
             echo "Knowledge layer, SEO, AI discovery, image semantics and SSR routes already up to date"
             exit 0
