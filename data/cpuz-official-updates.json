@@ -9,7 +9,7 @@
     "reject_zero": true,
     "no_estimates": true,
     "no_averaging": true,
-    "note": "Cada valor abaixo vem de uma submissão real e exata do CPU-Z Validator no benchmark x64 2017.1. A URL da validação é preservada como evidência. Campos já preenchidos no acervo não são sobrescritos."
+    "note": "Cada valor é publicado pelo CPU-Z Validator no benchmark x64 2017.1. \"ranking oficial por modelo\" é a nota que o próprio validador mostra para o modelo; sem ela, usa-se um teste real enviado por usuário (o do meio, entre os compatíveis com a nota multi conhecida; testes com overclock ou anômalos ficam de fora). A URL é preservada como evidência e campos já preenchidos não são sobrescritos."
   },
   "updates": [
     {
@@ -19,8 +19,16 @@
       "notaTrabalho": 5473,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/hypjts/20", "value": 623, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/hypjts/20", "value": 5473, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/hypjts/20",
+          "value": 623,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/hypjts/20",
+          "value": 5473,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -28,7 +36,11 @@
       "notaTrabalho": 1052,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/2mpicj/6", "value": 1052, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/2mpicj/6",
+          "value": 1052,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -36,7 +48,11 @@
       "notaJogos": 215,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/rrzahl/12", "value": 215, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/rrzahl/12",
+          "value": 215,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -46,8 +62,16 @@
       "notaTrabalho": 1808,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/yddzkj/33", "value": 336, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/yddzkj/33", "value": 1808, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/yddzkj/33",
+          "value": 336,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/yddzkj/33",
+          "value": 1808,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -55,7 +79,11 @@
       "notaTrabalho": 1921,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/57msph/6", "value": 1921, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/57msph/6",
+          "value": 1921,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -63,7 +91,11 @@
       "notaTrabalho": 1516,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/wy1t61/33", "value": 1516, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/wy1t61/33",
+          "value": 1516,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -73,8 +105,16 @@
       "notaTrabalho": 628,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/lm7i8f", "value": 199, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/lm7i8f", "value": 628, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/lm7i8f",
+          "value": 199,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/lm7i8f",
+          "value": 628,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -84,8 +124,16 @@
       "notaTrabalho": 1030,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/qu3zyq/32", "value": 378, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/qu3zyq/32", "value": 1030, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/qu3zyq/32",
+          "value": 378,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/qu3zyq/32",
+          "value": 1030,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -93,7 +141,11 @@
       "notaJogos": 319,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/ny3l6w", "value": 319, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/ny3l6w",
+          "value": 319,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -101,7 +153,11 @@
       "notaJogos": 263,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/hwypr7", "value": 263, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/hwypr7",
+          "value": 263,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -109,7 +165,11 @@
       "notaJogos": 310,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/mtyjuc", "value": 310, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/mtyjuc",
+          "value": 310,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -117,7 +177,11 @@
       "notaJogos": 304,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/dzecew", "value": 304, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/dzecew",
+          "value": 304,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -125,7 +189,11 @@
       "notaJogos": 427,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/cnqa4j", "value": 427, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/cnqa4j",
+          "value": 427,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -133,7 +201,11 @@
       "notaJogos": 235,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/jrclnc/1", "value": 235, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/jrclnc/1",
+          "value": 235,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -143,8 +215,16 @@
       "notaTrabalho": 634,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/9esp8k/33", "value": 314, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/9esp8k/33", "value": 634, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/9esp8k/33",
+          "value": 314,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/9esp8k/33",
+          "value": 634,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -154,8 +234,16 @@
       "notaTrabalho": 523,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/3narjv/24", "value": 247, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/3narjv/24", "value": 523, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/3narjv/24",
+          "value": 247,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/3narjv/24",
+          "value": 523,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -163,7 +251,11 @@
       "notaTrabalho": 1346,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/135nqm/33", "value": 1346, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/135nqm/33",
+          "value": 1346,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -171,7 +263,11 @@
       "notaJogos": 315,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/32431u/33", "value": 315, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/32431u/33",
+          "value": 315,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -179,7 +275,11 @@
       "notaTrabalho": 1872,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/ita067/33", "value": 1872, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/ita067/33",
+          "value": 1872,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -187,7 +287,11 @@
       "notaTrabalho": 1377,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/73kpks/33", "value": 1377, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/73kpks/33",
+          "value": 1377,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -195,7 +299,11 @@
       "notaJogos": 414,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/ke15x0", "value": 414, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/ke15x0",
+          "value": 414,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -203,7 +311,11 @@
       "notaJogos": 460,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/jh4lc8", "value": 460, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/jh4lc8",
+          "value": 460,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -211,7 +323,11 @@
       "notaJogos": 427,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/c8q099", "value": 427, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/c8q099",
+          "value": 427,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -221,8 +337,16 @@
       "notaTrabalho": 2054,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/q1htjz", "value": 417, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/q1htjz", "value": 2054, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/q1htjz",
+          "value": 417,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/q1htjz",
+          "value": 2054,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -232,8 +356,16 @@
       "notaTrabalho": 1967,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/5ue19v/1", "value": 279, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/5ue19v/1", "value": 1967, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/5ue19v/1",
+          "value": 279,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/5ue19v/1",
+          "value": 1967,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -243,8 +375,16 @@
       "notaTrabalho": 986,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/qf7n2u/33", "value": 341, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/qf7n2u/33", "value": 986, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/qf7n2u/33",
+          "value": 341,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/qf7n2u/33",
+          "value": 986,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -254,8 +394,16 @@
       "notaTrabalho": 982,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/fbkhbw", "value": 363, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/fbkhbw", "value": 982, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/fbkhbw",
+          "value": 363,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/fbkhbw",
+          "value": 982,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -263,7 +411,11 @@
       "notaJogos": 360,
       "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/fl91z9", "value": 360, "metric": "Single Thread"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/fl91z9",
+          "value": 360,
+          "metric": "Single Thread"
+        }
       }
     },
     {
@@ -271,7 +423,11 @@
       "notaTrabalho": 683,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/y6kuep/32", "value": 683, "metric": "Multi Threads"}
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/y6kuep/32",
+          "value": 683,
+          "metric": "Multi Threads"
+        }
       }
     },
     {
@@ -281,9 +437,1056 @@
       "notaTrabalho": 725,
       "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
       "evidence": {
-        "notaJogos": {"url": "https://valid.x86.fr/bench/h9b2bx", "value": 386, "metric": "Single Thread"},
-        "notaTrabalho": {"url": "https://valid.x86.fr/bench/h9b2bx", "value": 725, "metric": "Multi Threads"}
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/h9b2bx",
+          "value": 386,
+          "metric": "Single Thread"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/h9b2bx",
+          "value": 725,
+          "metric": "Multi Threads"
+        }
       }
+    },
+    {
+      "nome": "AMD Ryzen 3 3100",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/8",
+          "value": 2504,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/l2rfvf/1",
+          "value": 455,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 5 testes)"
+        }
+      },
+      "notaTrabalho": 2504,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 455,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 3900XT",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/tamfdz/1",
+          "value": 537,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 6 testes)"
+        }
+      },
+      "notaJogos": 537,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 4700G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 5519,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/f0453a/1",
+          "value": 541,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaTrabalho": 5519,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 541,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 5700X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 5898,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 625,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5898,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 625,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 5800",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/0d0uvw/1",
+          "value": 637,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaJogos": 637,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 5900",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/w2du4s/1",
+          "value": 658,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaJogos": 658,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 3 2300X",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/0iw8sq/1",
+          "value": 487,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 10 testes)"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/0iw8sq/1",
+          "value": 1925,
+          "metric": "Multi Threads",
+          "kind": "teste individual (mediana de 10 testes)"
+        }
+      },
+      "notaJogos": 487,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaTrabalho": 1925,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 2500X",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/2x0kw8/1",
+          "value": 424,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 4 testes)"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/2x0kw8/1",
+          "value": 2241,
+          "metric": "Multi Threads",
+          "kind": "teste individual (mediana de 4 testes)"
+        }
+      },
+      "notaJogos": 424,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaTrabalho": 2241,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 3 3200G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/4",
+          "value": 1571,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 426,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 1571,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 426,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 3500",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.cpuid.com/bench/6",
+          "value": 2623,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/1jb9k4/1",
+          "value": 474,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 5 testes)"
+        }
+      },
+      "notaTrabalho": 2623,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 474,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 3 4300G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/8",
+          "value": 2606,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/wnuu6v/1",
+          "value": 492,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaTrabalho": 2606,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 492,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7600X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5743,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 728,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5743,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 728,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 7700X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 7652,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 738,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 7652,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 738,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 7900X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/24",
+          "value": 11522,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 750,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 11522,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 750,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 7950X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/32",
+          "value": 15152,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 754,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 15152,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 754,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7600",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5530,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 690,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5530,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 690,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 7700",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 7410,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 724,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 7410,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 724,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 7900",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/24",
+          "value": 10308,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/xkqzt5/1",
+          "value": 719,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaTrabalho": 10308,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 719,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 7900X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/24",
+          "value": 11120,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/welm86/1",
+          "value": 719,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 8 testes)"
+        }
+      },
+      "notaTrabalho": 11120,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 719,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 7950X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/32",
+          "value": 14769,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 711,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 14769,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 711,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 7800X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 7186,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 666,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 7186,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 666,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5600X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4568,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.cpuid.com/bench/1",
+          "value": 581,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4568,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 581,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7500F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5509,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 649,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5509,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 649,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 3 8300G",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/7inu11/1",
+          "value": 612,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 2 testes)"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/7inu11/1",
+          "value": 2719,
+          "metric": "Multi Threads",
+          "kind": "teste individual (mediana de 2 testes)"
+        }
+      },
+      "notaJogos": 612,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaTrabalho": 2719,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 8500G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4256,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 659,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4256,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 659,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 8600G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5219,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 658,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5219,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 658,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 8700G",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 6789,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 684,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 6789,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 684,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5500GT",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4459,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/13tryj/1",
+          "value": 603,
+          "metric": "Single Thread",
+          "kind": "teste individual (único representativo encontrado)"
+        }
+      },
+      "notaTrabalho": 4459,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 603,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5600GT",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4656,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 600,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4656,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 600,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 8400F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5157,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 643,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 5157,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 643,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 8700F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 6940,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 681,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 6940,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 681,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 9600X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 6275,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 818,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 6275,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 818,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 9700X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 8137,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 841,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 8137,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 841,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 9900X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/24",
+          "value": 12581,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 853,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 12581,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 853,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 9950X",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/32",
+          "value": 17019,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 863,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 17019,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 863,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7600X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5182,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/ki2d0u/1",
+          "value": 646,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 5 testes)"
+        }
+      },
+      "notaTrabalho": 5182,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 646,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5600T",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4739,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/0jfiqb/1",
+          "value": 617,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaTrabalho": 4739,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 617,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5600XT",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4764,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.cpuid.com/bench/1",
+          "value": 622,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4764,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 622,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 9800X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 8592,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 792,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 8592,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 792,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7400F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5371,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/y4ebb1/1",
+          "value": 631,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 3 testes)"
+        }
+      },
+      "notaTrabalho": 5371,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 631,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 9600",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 6237,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/ftu3xv/1",
+          "value": 809,
+          "metric": "Single Thread",
+          "kind": "teste individual (único representativo encontrado)"
+        }
+      },
+      "notaTrabalho": 6237,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 809,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 9900X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/24",
+          "value": 12806,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 847,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 12806,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 847,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 9950X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/32",
+          "value": 17017,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 869,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 17017,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 869,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5500X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4183,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 507,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4183,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 507,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 9500F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 5953,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/4ciswc/1",
+          "value": 791,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 2 testes)"
+        }
+      },
+      "notaTrabalho": 5953,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 791,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5600F",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/9233vi/1",
+          "value": 557,
+          "metric": "Single Thread",
+          "kind": "teste individual (único representativo encontrado)"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/9233vi/1",
+          "value": 4401,
+          "metric": "Multi Threads",
+          "kind": "teste individual (único representativo encontrado)"
+        }
+      },
+      "notaJogos": 557,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaTrabalho": 4401,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 7500X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/12",
+          "value": 4994,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/3mhnwp/1",
+          "value": 639,
+          "metric": "Single Thread",
+          "kind": "teste individual (mediana de 5 testes)"
+        }
+      },
+      "notaTrabalho": 4994,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 639,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 9850X3D",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/16",
+          "value": 8784,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 840,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 8784,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 840,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 9 9950X3D2 Dual Edition",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/32",
+          "value": 17182,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        },
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/nz4p2p/1",
+          "value": 853,
+          "metric": "Single Thread",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 17182,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaJogos": 853,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 7 7700X3D",
+      "evidence": {
+        "notaJogos": {
+          "url": "https://valid.x86.fr/bench/vc3409/1",
+          "value": 633,
+          "metric": "Single Thread",
+          "kind": "teste individual (único representativo encontrado)"
+        },
+        "notaTrabalho": {
+          "url": "https://valid.x86.fr/bench/vc3409/1",
+          "value": 6768,
+          "metric": "Multi Threads",
+          "kind": "teste individual (único representativo encontrado)"
+        }
+      },
+      "notaJogos": 633,
+      "notaJogosFonte": "CPU-Z Benchmark 17 — CPU-Z Validator",
+      "notaTrabalho": 6768,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
+    },
+    {
+      "nome": "AMD Ryzen 5 5500F",
+      "evidence": {
+        "notaTrabalho": {
+          "url": "https://valid.cpuid.com/bench/12",
+          "value": 4631,
+          "metric": "Multi Threads",
+          "kind": "ranking oficial por modelo"
+        }
+      },
+      "notaTrabalho": 4631,
+      "notaTrabalhoFonte": "CPU-Z Benchmark 17 — CPU-Z Validator"
     }
   ]
 }
