@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="mobile-port.css">
+    <link rel="stylesheet" href="/mobile-port.css">
     <link rel="icon" href="img/icon.ico" type="image/x-icon">
     <base href="/">
     <title>QualProcessador - Detalhes Técnicos</title>
@@ -174,11 +174,11 @@
             <form id="form-login-modal" class="auth-form" onsubmit="executarLoginModal(event)">
                 <div class="form-group">
                     <label>E-mail ou Nome de Usuário</label>
-                    <input type="text" id="modal-login-id" class="form-input" placeholder="seu@email.com ou usuario" required>
+                    <input type="text" id="modal-login-id" autocomplete="username" class="form-input" placeholder="seu@email.com ou usuario" required>
                 </div>
                 <div class="form-group">
                     <label>Senha</label>
-                    <input type="password" id="modal-login-senha" class="form-input" placeholder="••••••••" required>
+                    <input type="password" id="modal-login-senha" autocomplete="current-password" class="form-input" placeholder="••••••••" required>
                 </div>
                 <div id="modal-login-erro" class="auth-error"></div>
                 <button type="submit" class="btn-auth-submit">Entrar na Plataforma</button>
@@ -195,7 +195,7 @@
                 </div>
                 <div class="form-group">
                     <label>Senha Segura</label>
-                    <input type="password" id="modal-cad-senha" class="form-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                    <input type="password" id="modal-cad-senha" autocomplete="new-password" class="form-input" placeholder="Mínimo de 8 caracteres" minlength="8" required>
                 </div>
                 <div id="modal-cad-erro" class="auth-error"></div>
                 <button type="submit" class="btn-auth-submit" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">Finalizar Cadastro</button>
@@ -205,30 +205,15 @@
 
     <footer>&copy; 2026 QualProcessador</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/qp-conta.js"></script>
     <script src="dados.js"></script>
     <script src="seo-tools.js"></script>
     <script>
-        // ---------------------------------------------------------
-        // FUNÇÃO DE SEGURANÇA: Prevenção XSS
-        // ---------------------------------------------------------
-        function escapeHTML(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
+        // Tudo que vem de usuários passa por escapeHTML (textos) ou imagemSegura (endereços).
+        const escapeHTML = QPConta.esc;
+        const imagemSegura = QPConta.imagem;
 
-        // ---------------------------------------------------------
-        // CONFIGURAÇÃO SUPABASE
-        // ---------------------------------------------------------
-        const SUPABASE_URL = "https://sterozqxsblanvjyzjmi.supabase.co"; 
-        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN0ZXJvenF4c2JsYW52anl6am1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3OTc3OTAsImV4cCI6MjA5OTM3Mzc5MH0.IBx9tIoVF-RepV_IKjgRFwuQVE0CbEMRo9fLUN066WM";
-        const dbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+        let dbClient = null; // baixado só depois que a ficha aparece
         let usuarioLogado = null;
 
         // ---------------------------------------------------------
@@ -271,27 +256,12 @@
             const erroDiv = document.getElementById('modal-login-erro');
             erroDiv.style.display = 'none';
 
-            let emailFinal = loginId;
-
-            // Suporte para login por Username
-            if (!loginId.includes('@')) {
-                const { data: usuario } = await dbClient.from('usuarios').select('email').eq('username', loginId).maybeSingle();
-                if (!usuario) {
-                    erroDiv.innerText = "Nome de usuário não encontrado.";
-                    erroDiv.style.display = 'block';
-                    return;
-                }
-                emailFinal = usuario.email;
-            }
-
-            const { error } = await dbClient.auth.signInWithPassword({ email: emailFinal, password: senha });
-
-            if (error) {
-                erroDiv.innerText = "Credenciais incorretas.";
+            const erro = await QPConta.entrar(loginId, senha).catch(e => e.message);
+            if (erro) {
+                erroDiv.innerText = erro;
                 erroDiv.style.display = 'block';
             } else {
                 fecharModalAuth();
-                // A atualização da UI será feita pelo onAuthStateChange
             }
         }
 
@@ -303,26 +273,14 @@
             const erroDiv = document.getElementById('modal-cad-erro');
             erroDiv.style.display = 'none';
 
-            // Verifica unicidade de username
-            const { data: existente } = await dbClient.from('usuarios').select('id').eq('username', username).maybeSingle();
-            if (existente) {
-                erroDiv.innerText = "Este nome de usuário já está em uso.";
+            const { erro, confirmarEmail } = await QPConta.cadastrar(username, email, senha).catch(e => ({ erro: e.message }));
+            if (erro) {
+                erroDiv.innerText = erro;
                 erroDiv.style.display = 'block';
                 return;
             }
-
-            const { data, error } = await dbClient.auth.signUp({ email, password: senha, options: { data: { username, role: 'user' } } });
-
-            if (error) {
-                erroDiv.innerText = error.message;
-                erroDiv.style.display = 'block';
-                return;
-            }
-
-            if (data?.user) {
-                await dbClient.from('usuarios').insert([{ email: email, username: username, role: 'user', bio: '', avatar: '', privado: false }]);
-                fecharModalAuth();
-            }
+            fecharModalAuth();
+            if (confirmarEmail) alert('Conta criada. Confirme o seu e-mail pelo link que enviamos e depois entre.');
         }
 
         // ---------------------------------------------------------
@@ -353,7 +311,6 @@
             const classeMarca = cpu.marca === 'amd' ? 'brand-gradient-amd' : 'brand-gradient-intel';
             const corBordaFoto = cpu.marca === 'amd' ? '#ef4444' : '#3b82f6';
 
-            const scoreCpuZ = (valor) => { const n = Number(valor); return Number.isFinite(n) && n >= 100 ? Math.round(n) : 0; };
             let ptsSingle = scoreCpuZ(cpu.notaJogos);
             let ptsMulti = scoreCpuZ(cpu.notaTrabalho);
 
@@ -516,7 +473,7 @@
                             <table class="tech-table" style="margin-bottom: 25px;">
                                 <thead><tr><th colspan="2" class="${classeMarca}"> Recursos e Tecnologias</th></tr></thead>
                                 <tbody>
-                                    <tr><td>Tecnologia Multithreading (SMT/HT)</td><td>${cpu.threads > cpu.cores ? 'Sim' : 'Não'}</td></tr>
+                                    <tr><td>Tecnologia Multithreading (SMT/HT)</td><td>${Number(cpu.threads) > Number(cpu.cores) ? 'Sim' : 'Não'}</td></tr>
                                     <tr><td>Virtualização</td><td>${cpu.virtualizacao || '—'}</td></tr>
                                     <tr><td>Conjunto de Instruções</td><td>${cpu.instrucoes || '—'}</td></tr>
                                 </tbody>
@@ -560,7 +517,7 @@
                                         <button type="button" id="btn-logout" style="background: none; border: none; color: #ef4444; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; font-size: 0.95rem;">Desconectar</button>
                                     </div>
                                     <form class="comment-form" id="form-comentario">
-                                        <textarea id="comment-text" rows="4" placeholder="Escreva sua dúvida, experiência ou correção sobre este processador." required></textarea>
+                                        <textarea id="comment-text" maxlength="3000" rows="4" placeholder="Escreva sua dúvida, experiência ou correção sobre este processador." required></textarea>
                                         <button type="submit" class="btn-action ${classeMarca}" style="align-self: flex-end;">Publicar comentário</button>
                                     </form>
                                 </div>
@@ -625,22 +582,11 @@
             function obterUsuarioLogado() { return usuarioLogado; }
 
             async function carregarDadosUsuario(userAuthInfo) {
-                if (!userAuthInfo) {
-                    usuarioLogado = null;
-                    return;
-                }
-                try {
-                    let { data: perfil } = await dbClient.from('usuarios').select('*').eq('email', userAuthInfo.email).maybeSingle();
-                    usuarioLogado = perfil || {
-                        email: userAuthInfo.email,
-                        username: userAuthInfo.user_metadata?.username || userAuthInfo.email.split('@')[0],
-                        role: userAuthInfo.user_metadata?.role || 'user',
-                        avatar: userAuthInfo.user_metadata?.avatar || ''
-                    };
-                } catch(e) { usuarioLogado = null; }
+                try { usuarioLogado = await QPConta.perfilDaSessao(userAuthInfo); }
+                catch (_) { usuarioLogado = null; }
             }
 
-function atualizarEstadoAutenticacao() {
+            function atualizarEstadoAutenticacao() {
                 const user = obterUsuarioLogado();
                 
                 if (user) {
@@ -650,14 +596,15 @@ function atualizarEstadoAutenticacao() {
                     
                     // Lógica robusta de avatar (com imagem personalizada ou iniciais)
                     let avatarHTML = '';
-                    if (user.avatar && user.avatar.trim() !== "") {
-                        avatarHTML = `<img src="${escapeHTML(user.avatar)}" alt="Avatar" class="user-avatar-nav" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid #38bdf8;">`;
+                    const fotoUsuario = escapeHTML(imagemSegura(user.avatar));
+                    if (fotoUsuario) {
+                        avatarHTML = `<img src="${fotoUsuario}" referrerpolicy="no-referrer" alt="Avatar" class="user-avatar-nav" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid #38bdf8;">`;
                     } else {
                         avatarHTML = `<div class="user-avatar-nav" style="width:34px; height:34px; border-radius:50%; background:#3b82f6; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.85rem; border:2px solid #38bdf8;">${userSeguro.charAt(0).toUpperCase()}</div>`;
                     }
                     
                     navUserContainer.innerHTML = `
-                        <a href="forum.html?action=perfil&user=${encodeURIComponent(user.username)}" class="user-profile-link" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:#f8fafc; font-weight:600; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,0.08);">
+                        <a href="forum.html?action=perfil&user=${encodeURIComponent(user.username)}" class="user-profile-link" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:#0f172a; font-weight:600; padding:4px 10px; border-radius:20px; background:#f1f5f9;">
                             ${avatarHTML}
                             <span>${userSeguro} ${isAdm ? '<span style="color:#38bdf8; font-size:0.75rem;">[ADM]</span>' : ''}</span>
                         </a>
@@ -667,7 +614,7 @@ function atualizarEstadoAutenticacao() {
                     // Exibe a caixa de comentários para usuários logados
                     authPromptContainer.style.display = 'none';
                     commentFormContainer.style.display = 'block';
-                    userLoggedName.innerText = userSeguro;
+                    userLoggedName.innerText = user.username;
                 } else {
                     // Usuário Deslogado / Visitante
                     navUserContainer.innerHTML = `<button class="btn-nav-auth" onclick="abrirModalAuth('login')">Entrar / Criar conta</button>`;
@@ -720,7 +667,7 @@ function atualizarEstadoAutenticacao() {
             }
 
             function renderizarItemComentario(c, ehResposta, logado, idPrincipal) {
-                const ehDono = logado && logado.username.toLowerCase() === c.autor.toLowerCase();
+                const ehDono = logado && logado.username.toLowerCase() === String(c.autor || '').toLowerCase();
                 const ehAdmin = logado && logado.role === 'admin';
                 const temPermissao = ehDono || ehAdmin;
 
@@ -730,11 +677,11 @@ function atualizarEstadoAutenticacao() {
                 // Sanitização Anti-XSS
                 const autorSeguro = escapeHTML(c.autor);
                 const conteudoSeguro = escapeHTML(c.conteudo);
-                const avatarSeguro = escapeHTML(c.autor_avatar);
+                const avatarSeguro = escapeHTML(imagemSegura(c.autor_avatar));
                 const perfilLink = `forum.html?action=perfil&user=${encodeURIComponent(c.autor)}`;
 
                 const avatarCmp = avatarSeguro 
-                    ? `<img src="${avatarSeguro}" style="width:32px; height:32px; border-radius:50%; object-fit:cover; border: 2px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='#38bdf8'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='none'">` 
+                    ? `<img src="${avatarSeguro}" loading="lazy" referrerpolicy="no-referrer" style="width:32px; height:32px; border-radius:50%; object-fit:cover; border: 2px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='#38bdf8'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='none'">` 
                     : `<div style="width:32px; height:32px; border-radius:50%; background:#64748b; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:0.8rem; border: 2px solid transparent; transition: 0.2s;" onmouseover="this.style.borderColor='#38bdf8'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='transparent'; this.style.transform='none'">${autorSeguro.charAt(0).toUpperCase()}</div>`;
 
                 const div = document.createElement('div');
@@ -798,7 +745,7 @@ function atualizarEstadoAutenticacao() {
                 const box = document.getElementById(`reply-box-${idAlvo}`);
                 box.innerHTML = `
                     <div style="display:flex; gap:8px; flex-direction:column;">
-                        <textarea id="reply-text-${idAlvo}" rows="2" placeholder="Escreva sua resposta..." style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none;"></textarea>
+                        <textarea id="reply-text-${idAlvo}" maxlength="3000" rows="2" placeholder="Escreva sua resposta..." style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none;"></textarea>
                         <div style="display:flex; gap:8px;">
                             <button onclick="enviarResposta(${idAlvo}, ${idPrincipal})" style="background:#10b981; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:0.8rem;">Enviar</button>
                             <button onclick="carregarComentarios()" style="background:#e2e8f0; color:#0f172a; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:0.8rem;">Cancelar</button>
@@ -839,7 +786,7 @@ function atualizarEstadoAutenticacao() {
                 const editBox = document.getElementById(`edit-box-${idComentario}`);
 
                 editBox.innerHTML = `
-                    <textarea id="edit-input-${idComentario}" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none;" rows="3">${original}</textarea>
+                    <textarea id="edit-input-${idComentario}" maxlength="3000" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.9rem; outline:none;" rows="3">${escapeHTML(original)}</textarea>
                     <div style="display:flex; gap:8px; margin-top:6px;">
                         <button onclick="salvarEdicao(${idComentario})" style="background:#3b82f6; color:white; border:none; border-radius:4px; padding:6px 12px; font-weight:bold; font-size:0.8rem; cursor:pointer;">Salvar Edição</button>
                         <button onclick="carregarComentarios()" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:4px; padding:6px 12px; font-weight:bold; font-size:0.8rem; cursor:pointer;">Cancelar</button>
@@ -860,27 +807,21 @@ function atualizarEstadoAutenticacao() {
                 await dbClient.auth.signOut();
             });
 
-            // OUVINTE REATIVO (Atualiza tela automaticamente entre abas ou após fechar o modal)
-            dbClient.auth.onAuthStateChange(async (event, currentSession) => {
-                if (currentSession && currentSession.user) {
-                    await carregarDadosUsuario(currentSession.user);
-                } else {
-                    usuarioLogado = null;
-                }
+            // Contas e comentários entram depois da ficha: quem só quer a especificação não espera por eles.
+            async function aplicarSessao(sessao) {
+                await carregarDadosUsuario(sessao && sessao.user);
                 atualizarEstadoAutenticacao();
-                carregarComentarios(); 
-            });
-
-            // VERIFICAÇÃO DE SESSÃO INICIAL
-            dbClient.auth.getSession().then(({ data: { session } }) => {
-                if (session) carregarDadosUsuario(session.user).then(() => {
-                    atualizarEstadoAutenticacao();
-                    carregarComentarios();
+                carregarComentarios();
+            }
+            atualizarEstadoAutenticacao();
+            QPConta.quandoOcioso().then(cliente => {
+                dbClient = cliente;
+                // Dispara com INITIAL_SESSION. setTimeout: o Supabase trava se outra chamada for aguardada aqui dentro.
+                dbClient.auth.onAuthStateChange((evento, sessao) => {
+                    if (evento !== 'TOKEN_REFRESHED') setTimeout(() => aplicarSessao(sessao), 0);
                 });
-                else {
-                    atualizarEstadoAutenticacao();
-                    carregarComentarios();
-                }
+            }).catch(() => {
+                listaComentarios.innerHTML = '<p class="no-comments">Comentários indisponíveis no momento.</p>';
             });
 
         } else {
@@ -896,9 +837,16 @@ function atualizarEstadoAutenticacao() {
         // --- COMPARAÇÃO DE PROCESSADORES (Mantido Intacto) ---
         function numero(valor){ return parseFloat(String(valor || 0).replace(",", ".").replace(/[^\d.]/g,"")) || 0; }
         function melhor(maior, a, b){
+            // Sem dado nos dois lados não há vencedor.
+            if(!numero(a) || !numero(b)) return ["",""];
             if(numero(a)==numero(b)) return ["",""];
             return maior ? (numero(a)>numero(b) ? ["#d1fae5","#ffffff"] : ["#ffffff","#d1fae5"]) : (numero(a)<numero(b) ? ["#d1fae5","#ffffff"] : ["#ffffff","#d1fae5"]);
         }
+
+        function scoreCpuZ(valor){ const n = Number(valor); return Number.isFinite(n) && n >= 100 ? Math.round(n) : 0; }
+        // "TSMC N3B (3 nm)" e "5 nm (TSMC)" -> 3 e 5
+        function nm(texto){ const m = String(texto || '').match(/(\d+(?:[.,]\d+)?)\s*nm/i); return m ? m[1] : 0; }
+        function pts(n){ return n ? n.toLocaleString('pt-BR') + ' pts' : 'N/A'; }
 
         document.addEventListener("change", function(e) {
             if (e.target && e.target.id === "comparador-select") {
@@ -912,7 +860,7 @@ function atualizarEstadoAutenticacao() {
                 const corFreqBase = melhor(true, cpu.freqBase, outro.freqBase);
                 const corFreqBoost = melhor(true, cpu.freqBoost, outro.freqBoost);
                 const corTdp = melhor(false, cpu.tdp, outro.tdp);
-                const corLitografia = melhor(false, cpu.litografia, outro.litografia);
+                const corLitografia = melhor(false, nm(cpu.litografia), nm(outro.litografia));
                 const corCache = melhor(true, parseInt(cpu.cacheL3), parseInt(outro.cacheL3));
 
                 let cpuPtsSingle = scoreCpuZ(cpu.notaJogos);
@@ -950,15 +898,15 @@ function atualizarEstadoAutenticacao() {
                             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
                                 <h4 style="margin: 0 0 15px 0; color: #475569;"> Single-Core</h4>
                                 <div style="display: flex; flex-direction: column; gap: 10px;">
-                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsSingle[0] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${cpu.nome}</span><strong>${cpuPtsSingle.toLocaleString('pt-BR')} pts</strong></div>
-                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsSingle[1] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${outro.nome}</span><strong>${outroPtsSingle.toLocaleString('pt-BR')} pts</strong></div>
+                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsSingle[0] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${cpu.nome}</span><strong>${pts(cpuPtsSingle)}</strong></div>
+                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsSingle[1] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${outro.nome}</span><strong>${pts(outroPtsSingle)}</strong></div>
                                 </div>
                             </div>
                             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
                                 <h4 style="margin: 0 0 15px 0; color: #475569;"> Multi-Core</h4>
                                 <div style="display: flex; flex-direction: column; gap: 10px;">
-                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsMulti[0] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${cpu.nome}</span><strong>${cpuPtsMulti.toLocaleString('pt-BR')} pts</strong></div>
-                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsMulti[1] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${outro.nome}</span><strong>${outroPtsMulti.toLocaleString('pt-BR')} pts</strong></div>
+                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsMulti[0] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${cpu.nome}</span><strong>${pts(cpuPtsMulti)}</strong></div>
+                                    <div style="display: flex; justify-content: space-between; padding: 12px; border-radius: 8px; background: ${corPtsMulti[1] || '#ffffff'}; border: 1px solid #e2e8f0;"><span>${outro.nome}</span><strong>${pts(outroPtsMulti)}</strong></div>
                                 </div>
                             </div>
                         </div>
@@ -966,6 +914,6 @@ function atualizarEstadoAutenticacao() {
             }
         });
     </script>
-    <script src="details-seo-enhancer.js?v=20260829-2"></script>
+    <script src="details-seo-enhancer.js?v=20261222"></script>
 </body>
 </html>

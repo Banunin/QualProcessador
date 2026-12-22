@@ -127,6 +127,7 @@ module.exports = function handler(req, res) {
     }
     return responderJson(res, 200, payload);
   } catch (error) {
-    return responderJson(res, 500, { error: 'image_catalog_unavailable', message: error.message });
+    console.error('image_catalog_unavailable:', error);
+    return responderJson(res, 500, { error: 'image_catalog_unavailable', message: 'Serviço temporariamente indisponível.' });
   }
 };

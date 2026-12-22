@@ -1,4 +1,7 @@
+'use strict';
+
 const { randomUUID } = require('crypto');
+const { SITE_URL, lerPost, emailValido, linha } = require('../lib/protecao');
 
 const PRODUCTS = {
   winformatkit_plus: { title: 'WinFormatKit Plus', priceCents: 1599 },
@@ -11,16 +14,7 @@ function getHandle() {
     .replace(/^\$/, '');
 }
 
-function getSiteUrl(req) {
-  const configured = String(process.env.SITE_URL || '').trim().replace(/\/$/, '');
-  if (configured) return configured;
-
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').trim();
-  if (!host) return 'https://qualprocessador.vercel.app';
-
-  const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-  return `${proto}://${host}`;
-}
+const ALVOS = ['geral', 'qualprocessador', 'upscendra', 'winformatkit'];
 
 module.exports = async (req, res) => {
   const handle = getHandle();
@@ -39,6 +33,9 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const body = lerPost(req, res, 'checkout', 10, 10 * 60 * 1000);
+  if (!body) return undefined;
+
   if (!handle) {
     return res.status(503).json({
       error: 'INFINITEPAY_HANDLE não está disponível neste deployment.',
@@ -47,9 +44,6 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const siteUrl = getSiteUrl(req);
-
     let title;
     let priceCents;
 
@@ -59,18 +53,18 @@ module.exports = async (req, res) => {
         return res.status(400).json({ error: 'Valor inválido', code: 'INVALID_AMOUNT' });
       }
       priceCents = Math.round(amount * 100);
-      const target = String(body.target || 'geral').slice(0, 40);
+      const target = ALVOS.includes(body.target) ? body.target : 'geral';
       title = `Apoio ao QualProcessador (${target})`;
-    } else if (PRODUCTS[body.product]) {
+    } else if (typeof body.product === 'string' && Object.hasOwn(PRODUCTS, body.product)) {
       ({ title, priceCents } = PRODUCTS[body.product]);
     } else {
       return res.status(400).json({ error: 'Produto inválido', code: 'INVALID_PRODUCT' });
     }
 
-    const orderNsu = `qp-${body.product || 'support'}-${Date.now()}-${randomUUID().slice(0, 8)}`;
+    const orderNsu = `qp-${body.product}-${Date.now()}-${randomUUID().slice(0, 8)}`;
     const payload = {
       handle,
-      redirect_url: `${siteUrl}/apoiar.html`,
+      redirect_url: `${SITE_URL}/apoiar`,
       order_nsu: orderNsu,
       items: [{
         quantity: 1,
@@ -79,8 +73,9 @@ module.exports = async (req, res) => {
       }]
     };
 
-    const name = String(body.name || '').trim().slice(0, 100);
-    const email = String(body.email || '').trim().slice(0, 160);
+    const name = linha(body.name, 100);
+    const email = linha(body.email, 160);
+    if (email && !emailValido(email)) return res.status(400).json({ error: 'E-mail inválido', code: 'INVALID_EMAIL' });
     if (name || email) {
       payload.customer = {};
       if (name) payload.customer.name = name;
@@ -105,19 +100,16 @@ module.exports = async (req, res) => {
     const data = await ipResponse.json().catch(() => ({}));
 
     if (!ipResponse.ok || !data.url) {
-      const providerMessage = String(
-        data.message || data.error || data.detail || 'A InfinitePay recusou a criação do checkout.'
-      ).slice(0, 300);
-
+      console.error('create-checkout:', ipResponse.status, String(data.message || data.error || data.detail || '').slice(0, 300));
       return res.status(502).json({
-        error: providerMessage,
-        code: 'INFINITEPAY_CHECKOUT_REJECTED',
-        providerStatus: ipResponse.status
+        error: 'A InfinitePay recusou a criação do checkout. Tente novamente em instantes.',
+        code: 'INFINITEPAY_CHECKOUT_REJECTED'
       });
     }
 
     return res.status(200).json({ checkoutUrl: data.url, orderNsu });
   } catch (error) {
+    console.error('create-checkout:', error && error.message);
     const isTimeout = error && error.name === 'AbortError';
     return res.status(500).json({
       error: isTimeout

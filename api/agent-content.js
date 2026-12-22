@@ -276,6 +276,7 @@ module.exports = function handler(req, res) {
     }
     return responderMarkdown(res, 200, markdown);
   } catch (error) {
-    return responderMarkdown(res, 500, `# Erro ao gerar representação para agentes\n\n${error.message}`);
+    console.error('agent-content:', error);
+    return responderMarkdown(res, 500, '# Erro ao gerar representação para agentes');
   }
 };

@@ -231,7 +231,8 @@ function jsonLdCpu(cpu, canonical, description) {
   return { '@context': 'https://schema.org', '@graph': [webpage, product, datasetNode, breadcrumb] };
 }
 
-function renderPage(cpu, marca, slug) {
+// Marca e slug vêm sempre do banco, nunca da URL: a URL é texto do visitante e cairia dentro de <script>.
+function renderPage(cpu) {
   let html = template();
   const canonical = BASE_URL + urlCpu(cpu);
   const description = `${cpu.nome}: ficha técnica com núcleos, threads, clocks, soquete, TDP, memória, gráficos e resultados CPU-Z Single Thread e Multi Thread.`;
@@ -239,13 +240,13 @@ function renderPage(cpu, marca, slug) {
   const jsonLd = jsonLdCpu(cpu, canonical, description);
   const imageMeta = cpu.foto ? `\n<meta property="og:image" content="${attr(`${BASE_URL}/img/${String(cpu.foto).replace(/^\/+/, '')}`)}">` : '';
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
-  html = html.replace('</head>', `\n<meta name="description" content="${attr(description)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="qp:entity-id" content="${attr(entityIdCpu(cpu))}">\n<meta name="qp:cpu-slug" content="${attr(slugCpu(cpu))}">\n<link rel="canonical" href="${attr(canonical)}">\n<link rel="alternate" type="application/json" href="${attr(`${BASE_URL}/api/cpu/${encodeURIComponent(slugCpu(cpu))}`)}">\n<meta property="og:type" content="article">\n<meta property="og:title" content="${attr(title)}">\n<meta property="og:description" content="${attr(description)}">\n<meta property="og:url" content="${attr(canonical)}">\n<meta property="og:locale" content="pt_BR">${imageMeta}\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json" id="qp-ssr-jsonld">${safeJson(jsonLd)}</script>\n</head>`);
-  html = html.replace('<div class="container" id="conteudo-dinamico"></div>', `<div class="container" id="conteudo-dinamico">${renderContent(cpu)}</div>`);
-  html = html.replace('<script src="dados.js"></script>', `<script>const listaDeCpus = ${safeJson([cpu])};</script>`);
-  html = html.replace("const marca = urlParams.get('marca');", `const marca = urlParams.get('marca') || ${JSON.stringify(String(marca || cpu.marca || ''))};`);
-  html = html.replace("const cpuSlug = urlParams.get('cpu');", `const cpuSlug = urlParams.get('cpu') || ${JSON.stringify(String(slug || cpu.slug || ''))};`);
-  html = html.replace('</body>', '<script src="/details-compare-loader.js" defer></script>\n</body>');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`);
+  html = html.replace('</head>', () => `\n<meta name="description" content="${attr(description)}">\n<meta name="robots" content="index,follow,max-image-preview:large">\n<meta name="qp:entity-id" content="${attr(entityIdCpu(cpu))}">\n<meta name="qp:cpu-slug" content="${attr(slugCpu(cpu))}">\n<link rel="canonical" href="${attr(canonical)}">\n<link rel="alternate" type="application/json" href="${attr(`${BASE_URL}/api/cpu/${encodeURIComponent(slugCpu(cpu))}`)}">\n<meta property="og:type" content="article">\n<meta property="og:title" content="${attr(title)}">\n<meta property="og:description" content="${attr(description)}">\n<meta property="og:url" content="${attr(canonical)}">\n<meta property="og:locale" content="pt_BR">${imageMeta}\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json" id="qp-ssr-jsonld">${safeJson(jsonLd)}</script>\n</head>`);
+  html = html.replace('<div class="container" id="conteudo-dinamico"></div>', () => `<div class="container" id="conteudo-dinamico">${renderContent(cpu)}</div>`);
+  html = html.replace('<script src="dados.js"></script>', () => `<script>const listaDeCpus = ${safeJson([cpu])};</script>`);
+  html = html.replace("const marca = urlParams.get('marca');", () => `const marca = urlParams.get('marca') || ${safeJson(String(cpu.marca || ''))};`);
+  html = html.replace("const cpuSlug = urlParams.get('cpu');", () => `const cpuSlug = urlParams.get('cpu') || ${safeJson(slugCpu(cpu))};`);
+  html = html.replace('</body>', () => '<script src="/details-compare-loader.js" defer></script>\n</body>');
   return html;
 }
 
@@ -270,7 +271,7 @@ module.exports = function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Link', `<${BASE_URL}/api/cpu/${encodeURIComponent(slugCpu(cpu))}>; rel="alternate"; type="application/json", <${BASE_URL}/dados.json>; rel="describedby"; type="application/json"`);
   if (req.method === 'HEAD') return res.end();
-  return res.end(renderPage(cpu, marca, slug));
+  return res.end(renderPage(cpu));
 };
 
 module.exports.renderPage = renderPage;

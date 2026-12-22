@@ -47,6 +47,7 @@ module.exports = function handler(req, res) {
     }
     return responderJson(res, 200, payload);
   } catch (error) {
-    return responderJson(res, 500, { error: 'article_catalog_unavailable', message: error.message });
+    console.error('article_catalog_unavailable:', error);
+    return responderJson(res, 500, { error: 'article_catalog_unavailable', message: 'Serviço temporariamente indisponível.' });
   }
 };

@@ -24,7 +24,7 @@ function score(texto, alvo) {
 }
 
 function searchPayload(req) {
-  const q = String(req.query.q || '').trim();
+  const q = String(req.query.q || '').trim().slice(0, 100);
   const tipo = normalizar(req.query.type || 'all');
   const marca = normalizar(req.query.marca || req.query.brand || '');
   const socket = normalizar(req.query.socket || req.query.soquete || '');
@@ -190,7 +190,8 @@ module.exports = function handler(req, res) {
     }
     return responderJson(res, result.status, result.payload);
   } catch (error) {
-    return responderJson(res, 500, { error: 'site_api_unavailable', message: error.message });
+    console.error('site_api_unavailable:', error);
+    return responderJson(res, 500, { error: 'site_api_unavailable', message: 'Serviço temporariamente indisponível.' });
   }
 };
 

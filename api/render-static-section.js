@@ -51,7 +51,7 @@ function renderCpu(req, res) {
   html = replacePrimaryNav(html, 'cpus', {
     userSlot: '<div id="user-nav-container" class="user-nav-area"></div>'
   });
-  html = html.replace('</head>', `${CPU_NAV_CSS}\n</head>`);
+  html = html.replace('</head>', () => `${CPU_NAV_CSS}\n</head>`);
   res.setHeader('Link', `<${BASE_URL}/api/cpu/${encodeURIComponent(slugCpu(cpu))}>; rel="alternate"; type="application/json", <${BASE_URL}/dados.json>; rel="describedby"; type="application/json"`);
   return sendHtml(req, res, html);
 }

@@ -11,9 +11,9 @@
     "tools": "Comparadores e ferramentas"
   },
   "counts": {
-    "processors": 223,
+    "processors": 460,
     "articles": 2,
-    "semantic_images": 231
+    "semantic_images": 468
   },
   "benchmark_semantics": {
     "notaJogos": "CPU-Z Benchmark 17 Single Thread",
@@ -82,10 +82,10 @@
     "legacy_adapter": "https://qualprocessador.vercel.app/dados.js",
     "structure": "self-describing object with processors array",
     "schema_version": "2.0",
-    "dataset_version": "sha256-82948b0027819704",
-    "content_sha256": "82948b002781970445e929e060381dd3e7be093ed61376373c3fd6c809a2239b",
-    "last_modified": "2026-09-07T18:44:02Z",
-    "count": 223,
+    "dataset_version": "sha256-e25631956976d676",
+    "content_sha256": "e25631956976d6766dbf16a7a7cf6ebd70abaca68e534de632d9659e6d0a1c1f",
+    "last_modified": "2026-12-22T01:30:46Z",
+    "count": 460,
     "field_provenance": {
       "technical_specifications": {
         "kind": "structured technical database fields",

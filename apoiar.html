@@ -320,6 +320,7 @@ textarea{min-height:132px;resize:vertical}
       </aside>
 
       <form id="contactForm" class="card">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="contactWebsite">Não preencha</label><input id="contactWebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="inline-fields">
           <div class="field">
             <label for="contactName">Nome</label>
@@ -409,6 +410,7 @@ async function startCheckout(payload, statusEl){
     });
     const data = await response.json();
     if(!response.ok || !data.checkoutUrl) throw new Error(data.error || 'Falha ao criar checkout');
+    if(new URL(data.checkoutUrl).protocol!=='https:') throw new Error('Endereço de checkout inválido');
     location.href=data.checkoutUrl;
   }catch(error){
     statusEl.className='status-msg show warn';
@@ -443,7 +445,16 @@ const transactionNsu=query.get('transaction_nsu');
 const receiptUrl=query.get('receipt_url');
 if(transactionNsu){
   paymentStatus.className='status-msg show ok';
-  paymentStatus.innerHTML='Pagamento finalizado pela InfinitePay.' + (receiptUrl ? ' <a href="'+receiptUrl.replace(/"/g,'')+'" target="_blank" rel="noopener">Ver comprovante</a>' : '');
+  paymentStatus.textContent='Você voltou do checkout da InfinitePay. A confirmação do pagamento é o comprovante enviado por ela. ';
+  // receipt_url vem da URL, que qualquer um pode montar: só vira link se for https da própria InfinitePay.
+  try{
+    const receipt=new URL(receiptUrl);
+    if(receipt.protocol==='https:' && /(^|\.)(infinitepay\.io|cloudwalk\.io)$/.test(receipt.hostname)){
+      const link=document.createElement('a');
+      link.href=receipt.href; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Ver comprovante';
+      paymentStatus.appendChild(link);
+    }
+  }catch(_){}
 }
 
 document.getElementById('contactForm').addEventListener('submit', async (event)=>{
@@ -453,7 +464,8 @@ document.getElementById('contactForm').addEventListener('submit', async (event)=
     nome:document.getElementById('contactName').value.trim(),
     email:document.getElementById('contactEmail').value.trim(),
     assunto:document.getElementById('contactSubject').value,
-    mensagem:document.getElementById('contactMessage').value.trim()
+    mensagem:document.getElementById('contactMessage').value.trim(),
+    website:document.getElementById('contactWebsite').value
   };
   try{
     const response = await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});

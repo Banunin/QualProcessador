@@ -10,6 +10,8 @@
         brand: 'todos',
         socket: 'todos',
         video: 'todos',
+        line: 'todos',
+        sort: 'lancamento-desc',
         homeItems: null,
         catalogItems: [],
         catalogOffset: 0,
@@ -31,7 +33,7 @@
         brand: document.getElementById('filtro-marca'),
         socket: document.getElementById('filtro-socket'),
         video: document.getElementById('filtro-video'),
-        classification: document.getElementById('filtro-preco'),
+        line: document.getElementById('filtro-linha'),
         sort: document.getElementById('ordenar-por')
     };
 
@@ -50,6 +52,14 @@
         return String(value || '').toLowerCase() === 'amd' ? 'amd' : 'intel';
     }
 
+    // Mostra a pontuação só quando a lista está ordenada por ela.
+    function scoreItem(cpu) {
+        const byScore = { 'single-desc': ['notaJogos', 'CPU-Z Single'], 'multi-desc': ['notaTrabalho', 'CPU-Z Multi'] }[state.sort];
+        if (!byScore || state.tab === 'home') return '';
+        const value = cpu[byScore[0]];
+        return `<div class="card-spec-item" style="grid-column:1/-1"><strong>${value ? Math.round(value).toLocaleString('pt-BR') : 'N/A'}</strong><span>${byScore[1]}</span></div>`;
+    }
+
     function card(cpu) {
         const brand = normalizeBrand(cpu.marca || cpu.fabricante);
         const buttonClass = brand === 'amd' ? 'btn-amd' : 'btn-intel';
@@ -63,6 +73,7 @@
                         <div class="card-spec-item"><strong>${esc(cpu.cores)}/${esc(cpu.threads)}</strong><span>Núcleos/Threads</span></div>
                         <div class="card-spec-item"><strong>${esc(cpu.freqBoost || '—')}</strong><span>Boost</span></div>
                         <div class="card-spec-item"><strong>${esc(cpu.tdp || '—')}</strong><span>TDP</span></div>
+                        ${scoreItem(cpu)}
                     </div>
                 </div>
                 <a href="${esc(url)}" class="btn-read ${buttonClass}">Abrir ficha técnica</a>
@@ -100,11 +111,12 @@
             view: 'card',
             limit: String(limit),
             offset: String(offset),
-            sort: 'id-asc'
+            sort: state.tab === 'home' ? 'id-desc' : state.sort
         });
         if (state.brand !== 'todos') params.set('brand', state.brand);
         if (state.socket !== 'todos') params.set('socket', state.socket);
         if (state.video !== 'todos') params.set('video', state.video);
+        if (state.line !== 'todos') params.set('line', state.line);
         return `${API}?${params.toString()}`;
     }
 
@@ -194,11 +206,13 @@
         state.brand = 'todos';
         state.socket = 'todos';
         state.video = 'todos';
+        state.line = 'todos';
+        state.sort = 'lancamento-desc';
         if (el.brand) el.brand.value = 'todos';
         if (el.socket) el.socket.value = 'todos';
         if (el.video) el.video.value = 'todos';
-        if (el.classification) el.classification.value = 'todos';
-        if (el.sort) el.sort.value = 'padrao';
+        if (el.line) el.line.value = 'todos';
+        if (el.sort) el.sort.value = 'lancamento-desc';
     }
 
     function updateMoreButton() {
@@ -253,8 +267,6 @@
         applyTab(location.hash.replace('#', '') === 'cpus' ? 'cpus' : 'home');
     }
 
-    el.homeTab.addEventListener('click', () => { location.hash = 'home'; });
-    el.cpusTab.addEventListener('click', () => { location.hash = 'cpus'; });
     el.moreButton.addEventListener('click', () => {
         if (state.tab === 'home') location.hash = 'cpus';
         else loadCatalog(false);
@@ -270,6 +282,15 @@
     });
     if (el.video) el.video.addEventListener('change', event => {
         state.video = event.target.value;
+        loadCatalog(true);
+    });
+
+    if (el.line) el.line.addEventListener('change', event => {
+        state.line = event.target.value;
+        loadCatalog(true);
+    });
+    if (el.sort) el.sort.addEventListener('change', event => {
+        state.sort = event.target.value;
         loadCatalog(true);
     });
 

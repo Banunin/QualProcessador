@@ -8,7 +8,7 @@ TARGETS = [
     "forum.html",
 ]
 
-LINK = '    <link rel="stylesheet" href="mobile-port.css">\n'
+LINK = '    <link rel="stylesheet" href="/mobile-port.css">\n'
 
 for filename in TARGETS:
     path = Path(filename)
@@ -17,7 +17,7 @@ for filename in TARGETS:
         continue
 
     text = path.read_text(encoding="utf-8")
-    if 'href="mobile-port.css"' in text or "href='mobile-port.css'" in text:
+    if 'href="/mobile-port.css"' in text or "href='/mobile-port.css'" in text:
         print(f"[ok] {filename}: camada mobile já vinculada")
         continue
 
