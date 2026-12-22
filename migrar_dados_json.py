@@ -76,9 +76,11 @@ def preparar_identidade(cpus):
 
 
 def foto_provisoria(cpu):
+    nome = normalizar(cpu.get("nome"))
     if normalizar(cpu.get("marca")) != "amd":
-        return "cpu-intel.webp"
-    return "placeholder.webp" if "ryzen" in normalizar(cpu.get("nome")) else "cpu-amd.webp"
+        # placeholder18.webp traz "Core i3" escrito no chip: só serve para essa linha.
+        return "placeholder18.webp" if "core-i3" in nome else "cpu-intel.webp"
+    return "placeholder.webp" if "ryzen" in nome else "cpu-amd.webp"
 
 
 def preparar_fotos(cpus):
@@ -95,7 +97,7 @@ def preparar_fotos(cpus):
         elif cpu.get("foto") and not (ROOT / "img" / str(cpu["foto"])).is_file():
             cpu["fotoPendente"] = cpu["foto"]
             cpu["foto"] = foto_provisoria(cpu)
-        elif cpu.get("foto") == "cpu-amd.webp":
+        elif cpu.get("foto") in ("cpu-amd.webp", "cpu-intel.webp"):
             cpu["foto"] = foto_provisoria(cpu)
 
 
