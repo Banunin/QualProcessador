@@ -144,7 +144,11 @@ function cpuOptionPublica(cpu) {
     nome: cpu.nome,
     marca: marcaCpu(cpu),
     slug: slugCpu(cpu),
-    url: urlCpu(cpu)
+    url: urlCpu(cpu),
+    soquete: cpu.soquete || null,
+    cores: cpu.cores || null,
+    threads: cpu.threads || null,
+    ano: anoCpu(cpu) || null
   };
 }
 
@@ -174,7 +178,8 @@ function catalog(req, res) {
   const view = normalizar(req.query.view || 'full');
   const sort = normalizar(req.query.sort || 'id-asc');
   const offset = Math.max(0, Number.parseInt(req.query.offset || '0', 10) || 0);
-  const limit = Math.min(250, Math.max(1, Number.parseInt(req.query.limit || '50', 10) || 50));
+  // A visão "option" é mínima (nome e poucos campos), então pode vir inteira de uma vez.
+  const limit = Math.min(view === 'option' ? 1000 : 250, Math.max(1, Number.parseInt(req.query.limit || '50', 10) || 50));
 
   let filtradas = cpus;
   if (id) filtradas = filtradas.filter(cpu => String(cpu.id) === id);

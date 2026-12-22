@@ -40,8 +40,8 @@
     <main class="container">
         <section class="compare-picker" aria-label="Selecionar processadores">
             <div class="picker-grid">
-                <div class="field"><label for="cpu-a">Processador 1</label><input id="cpu-a" list="lista-cpus-a" placeholder="Ex.: Ryzen 5 5600" autocomplete="off"><datalist id="lista-cpus-a"></datalist></div>
-                <div class="field"><label for="cpu-b">Processador 2</label><input id="cpu-b" list="lista-cpus-b" placeholder="Ex.: Core i5-12400F" autocomplete="off"><datalist id="lista-cpus-b"></datalist></div>
+                <div class="field"><label for="cpu-a">Processador 1</label><input id="cpu-a" placeholder="Ex.: Ryzen 5 5600" autocomplete="off"></div>
+                <div class="field"><label for="cpu-b">Processador 2</label><input id="cpu-b" placeholder="Ex.: Core i5-12400F" autocomplete="off"></div>
                 <button id="btn-comparar" class="btn" type="button">Comparar</button>
             </div>
             <div id="picker-status" class="picker-status" role="status" aria-live="polite"></div>
@@ -69,6 +69,7 @@
 
     <footer>&copy; 2026 QualProcessador</footer>
 
+    <script src="/cpu-autocomplete.js" defer></script>
     <script src="/compare-page.js" defer></script>
 </body>
 </html>
