@@ -4,7 +4,6 @@ const fs = require('fs');
 const path = require('path');
 const {
   BASE_URL,
-  ROOT,
   carregarCpus,
   carregarArtigos,
   resolverCpu,
@@ -195,38 +194,43 @@ function markdownHome() {
   ].filter(Boolean).join('\n');
 }
 
+// Caminhos escritos por extenso: é assim que a Vercel descobre quais arquivos incluir na função.
 const STATIC_MAP = {
-  '/forum': 'forum.html',
-  '/comunidade': 'Comunidade.html',
-  '/ferramentas': 'ferramentas.html',
-  '/upscendra': 'upscendra.html',
-  '/winformatkit': 'winformatkit.html',
-  '/apoiar': 'apoiar.html',
-  '/comparar': 'comparar.html'
+  '/forum': path.join(__dirname, '..', 'forum.html'),
+  '/comunidade': path.join(__dirname, '..', 'Comunidade.html'),
+  '/ferramentas': path.join(__dirname, '..', 'ferramentas.html'),
+  '/upscendra': path.join(__dirname, '..', 'upscendra.html'),
+  '/winformatkit': path.join(__dirname, '..', 'winformatkit.html'),
+  '/apoiar': path.join(__dirname, '..', 'apoiar.html'),
+  '/comparar': path.join(__dirname, '..', 'comparar.html')
 };
 
 function markdownEstatico(caminho) {
   const arquivo = STATIC_MAP[caminho.toLowerCase()];
   if (!arquivo) return null;
-  const full = path.join(ROOT, arquivo);
-  if (!fs.existsSync(full)) return null;
-  const html = fs.readFileSync(full, 'utf8');
+  if (!fs.existsSync(arquivo)) return null;
+  const html = fs.readFileSync(arquivo, 'utf8');
   const conteudo = htmlParaMarkdown(html);
-  return `# ${arquivo.replace(/\.html$/i, '')}\n\nURL canônica: ${BASE_URL}${caminho}\n\n${conteudo}\n`;
+  return `# ${path.basename(arquivo).replace(/\.html$/i, '')}\n\nURL canônica: ${BASE_URL}${caminho}\n\n${conteudo}\n`;
 }
 
+const TEXT_MAP = {
+  '/llms.txt': path.join(__dirname, '..', 'llms.txt'),
+  '/sitemap.md': path.join(__dirname, '..', 'sitemap.md'),
+  '/robots.txt': path.join(__dirname, '..', 'robots.txt'),
+  '/sitemap.xml': path.join(__dirname, '..', 'sitemap.xml'),
+  '/feed.xml': path.join(__dirname, '..', 'feed.xml'),
+  '/ai-index.json': path.join(__dirname, '..', 'ai-index.json'),
+  '/image-index.json': path.join(__dirname, '..', 'image-index.json'),
+  '/dados.json': path.join(__dirname, '..', 'dados.json'),
+  '/schemas/processadores.schema.json': path.join(__dirname, '..', 'schemas/processadores.schema.json')
+};
+
 function arquivoTextual(caminho) {
-  const permitidos = new Map([
-    ['/llms.txt', 'llms.txt'], ['/sitemap.md', 'sitemap.md'], ['/robots.txt', 'robots.txt'],
-    ['/sitemap.xml', 'sitemap.xml'], ['/feed.xml', 'feed.xml'], ['/ai-index.json', 'ai-index.json'],
-    ['/image-index.json', 'image-index.json'], ['/dados.json', 'dados.json'],
-    ['/schemas/processadores.schema.json', 'schemas/processadores.schema.json']
-  ]);
-  const arquivo = permitidos.get(caminho.toLowerCase());
+  const arquivo = TEXT_MAP[caminho.toLowerCase()];
   if (!arquivo) return null;
-  const full = path.join(ROOT, arquivo);
-  if (!fs.existsSync(full)) return null;
-  return fs.readFileSync(full, 'utf8');
+  if (!fs.existsSync(arquivo)) return null;
+  return fs.readFileSync(arquivo, 'utf8');
 }
 
 module.exports = function handler(req, res) {

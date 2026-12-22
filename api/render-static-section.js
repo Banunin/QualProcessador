@@ -6,10 +6,11 @@ const { BASE_URL, resolverCpu, slugCpu } = require('../lib/ai-utils');
 const { renderPage: renderCpuPage } = require('./render-cpu');
 const { replacePrimaryNav } = require('../lib/site-nav');
 
+// Caminhos escritos por extenso: é assim que a Vercel descobre quais arquivos incluir na função.
 const PAGES = {
-  articles: { file: 'analises.html', active: 'articles' },
-  community: { file: 'Comunidade.html', active: 'community' },
-  tools: { file: 'ferramentas.html', active: 'tools' }
+  articles: { file: path.resolve(__dirname, '..', 'analises.html'), active: 'articles' },
+  community: { file: path.resolve(__dirname, '..', 'Comunidade.html'), active: 'community' },
+  tools: { file: path.resolve(__dirname, '..', 'ferramentas.html'), active: 'tools' }
 };
 
 const cache = new Map();
@@ -23,7 +24,7 @@ const CPU_NAV_CSS = `<style id="qp-primary-nav-cpu">
 </style>`;
 
 function loadPage(file) {
-  if (!cache.has(file)) cache.set(file, fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8'));
+  if (!cache.has(file)) cache.set(file, fs.readFileSync(file, 'utf8'));
   return cache.get(file);
 }
 
