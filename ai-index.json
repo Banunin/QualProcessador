@@ -82,9 +82,9 @@
     "legacy_adapter": "https://qualprocessador.vercel.app/dados.js",
     "structure": "self-describing object with processors array",
     "schema_version": "2.0",
-    "dataset_version": "sha256-af9f45c46b54ce14",
-    "content_sha256": "af9f45c46b54ce144b426b223ac4456ca8aeb3ac7f4b5d8bc73855c248f31c21",
-    "last_modified": "2026-12-22T02:06:46Z",
+    "dataset_version": "sha256-19f393e6cc5f02e2",
+    "content_sha256": "19f393e6cc5f02e2a3f2785407a1755cfc2acd5aa404c5498c4b06ae80a626da",
+    "last_modified": "2026-12-22T02:16:51Z",
     "count": 460,
     "field_provenance": {
       "technical_specifications": {
